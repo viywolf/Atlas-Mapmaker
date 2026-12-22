@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://cexxkr3k68m6d" path="res://icon.svg" id="1_whrjg"]
 [ext_resource type="Script" uid="uid://d2onciuvoc0vt" path="res://scenes/main_camera.gd" id="2_1xo34"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_1xo34"]
+size = Vector3(1, 0.001, 1)
+
 [node name="MainMap" type="Node3D" unique_id=1978446511]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=656879932]
@@ -17,3 +20,7 @@ texture = ExtResource("1_whrjg")
 [node name="MainCamera" type="Camera3D" parent="." unique_id=1635953187]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 1.5950656, 2.225388)
 script = ExtResource("2_1xo34")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1640059318]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, -9.485205, 0)
+mesh = SubResource("BoxMesh_1xo34")
