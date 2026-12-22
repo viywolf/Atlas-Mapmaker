@@ -30,4 +30,13 @@ func _process(delta: float) -> void:
 		self.global_position -= mouse_pos_diff.y * up_direction * pan_speed * delta
 		self.global_position += mouse_pos_diff.x * right_direction * pan_speed * delta
 		
-	prev_mouse_pos = new_mouse_pos
+		if get_viewport().get_mouse_position().x > Global.screen_size.x:
+			get_viewport().warp_mouse(Vector2(10, get_viewport().get_mouse_position().y))
+		if get_viewport().get_mouse_position().x < 0:
+			get_viewport().warp_mouse(Vector2(Global.screen_size.x, get_viewport().get_mouse_position().y - 10))
+		if get_viewport().get_mouse_position().y > Global.screen_size.y:
+			get_viewport().warp_mouse(Vector2(get_viewport().get_mouse_position().x, 10))
+		if get_viewport().get_mouse_position().y < 0:
+			get_viewport().warp_mouse(Vector2(get_viewport().get_mouse_position().x - 10, Global.screen_size.y))
+		
+	prev_mouse_pos = get_viewport().get_mouse_position()
