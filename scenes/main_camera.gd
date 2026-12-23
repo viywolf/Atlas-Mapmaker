@@ -1,5 +1,7 @@
 extends Camera3D
 
+signal clicked_in_3d_space(position_3d: Vector3)
+
 var zoom_speed: float = 10
 var pan_speed: float = 0.2
 var orbit_speed: float = 0.2
@@ -10,8 +12,10 @@ var right_direction: Vector3 # Not used
 
 var prev_mouse_pos: Vector2 = Vector2.ZERO
 var new_mouse_pos: Vector2
-
 var mouse_3d_position: Vector3
+
+var hold_time = 0
+var hold_time_threshold = 0.2
 
 func _ready() -> void:
 	forward_direction = get_global_transform_interpolated().basis.z
@@ -20,6 +24,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	
+	# Update mouse variables
+	new_mouse_pos = get_viewport().get_mouse_position()
+	var mouse_pos_diff: Vector2 = prev_mouse_pos - new_mouse_pos
+	
+	mouse_3d_position = get_3d_mouse_position()
+	$MouseMarker.global_position = mouse_3d_position
+	
 	# Zooming
 	if Input.is_action_just_pressed("scroll_up"):
 		if self.global_position.y - forward_direction.y * zoom_speed * delta > 0:
@@ -28,11 +40,15 @@ func _process(delta: float) -> void:
 		self.global_position += forward_direction * zoom_speed * delta
 	
 	
-	new_mouse_pos = get_viewport().get_mouse_position()
-	var mouse_pos_diff: Vector2 = prev_mouse_pos - new_mouse_pos
+	# Detect click
+	if Input.is_action_just_released("left_click"):
+		if hold_time < hold_time_threshold:
+			self.clicked_in_3d_space.emit(mouse_3d_position)
 	
 	# Panning
 	if Input.is_action_pressed("left_click"):
+		hold_time += delta
+		
 		self.global_position -= mouse_pos_diff.y * Vector3.FORWARD * pan_speed * delta
 		self.global_position += mouse_pos_diff.x * Vector3.RIGHT * pan_speed * delta
 		
@@ -44,22 +60,17 @@ func _process(delta: float) -> void:
 			get_viewport().warp_mouse(Vector2(get_viewport().get_mouse_position().x, 10))
 		if get_viewport().get_mouse_position().y < 0:
 			get_viewport().warp_mouse(Vector2(get_viewport().get_mouse_position().x - 10, Global.screen_size.y))
+	else:
+		hold_time = 0
 	
 	# Orbiting
 	if Input.is_action_pressed("right_click"):
 		self.rotate_x(mouse_pos_diff.y * orbit_speed * delta)
 		self.global_rotation_degrees.x = clampf(self.global_rotation_degrees.x, -90, 0)
 	
-	# Update mouse position
-	mouse_3d_position = get_3d_mouse_position()
-	$MouseMarker.global_position = mouse_3d_position
-	
-	
 	prev_mouse_pos = get_viewport().get_mouse_position()
 	
 	
-
-
 ## Gets the corresponding mouse position in 3d space,
 ## if there is no intersection of the mouse, returns the end of the ray
 func get_3d_mouse_position() -> Vector3:
