@@ -14,8 +14,13 @@ var prev_mouse_pos: Vector2 = Vector2.ZERO
 var new_mouse_pos: Vector2
 var mouse_3d_position: Vector3
 
-var hold_time = 0
-var hold_time_threshold = 0.2
+# For detecting if something is a tap or hold
+var hold_time: float = 0
+var hold_time_threshold: float = 0.2
+
+# Painting variables
+var place_cooldown: float = 0
+
 
 func _ready() -> void:
 	forward_direction = get_global_transform_interpolated().basis.z
@@ -32,6 +37,14 @@ func _process(delta: float) -> void:
 	mouse_3d_position = get_3d_mouse_position()
 	$MouseMarker.global_position = mouse_3d_position
 	
+	# Placing symbols
+	place_cooldown -= delta
+	
+	if Input.is_action_pressed("left_click"):
+		if place_cooldown <= 0:
+			self.clicked_in_3d_space.emit(mouse_3d_position)
+			place_cooldown = randf_range(0, 0.5)
+	
 	# Zooming
 	if Input.is_action_just_pressed("scroll_up"):
 		if self.global_position.y - forward_direction.y * zoom_speed * delta > 0:
@@ -39,16 +52,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("scroll_down"):
 		self.global_position += forward_direction * zoom_speed * delta
 	
-	
-	# Detect click
-	if Input.is_action_just_released("left_click"):
-		if hold_time < hold_time_threshold:
-			self.clicked_in_3d_space.emit(mouse_3d_position)
-	
 	# Panning
-	if Input.is_action_pressed("left_click"):
-		hold_time += delta
-		
+	if Input.is_action_pressed("middle_click"):
 		self.global_position -= mouse_pos_diff.y * Vector3.FORWARD * pan_speed * delta
 		self.global_position += mouse_pos_diff.x * Vector3.RIGHT * pan_speed * delta
 		
@@ -60,8 +65,6 @@ func _process(delta: float) -> void:
 			get_viewport().warp_mouse(Vector2(get_viewport().get_mouse_position().x, 10))
 		if get_viewport().get_mouse_position().y < 0:
 			get_viewport().warp_mouse(Vector2(get_viewport().get_mouse_position().x - 10, Global.screen_size.y))
-	else:
-		hold_time = 0
 	
 	# Orbiting
 	if Input.is_action_pressed("right_click"):

@@ -7,5 +7,6 @@
 centered = false
 offset = Vector2(-64, 0)
 billboard = 1
+alpha_cut = 2
 texture = ExtResource("1_81om5")
 script = ExtResource("1_ckpvs")
