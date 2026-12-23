@@ -11,6 +11,8 @@ var right_direction: Vector3 # Not used
 var prev_mouse_pos: Vector2 = Vector2.ZERO
 var new_mouse_pos: Vector2
 
+var mouse_3d_position: Vector3
+
 func _ready() -> void:
 	forward_direction = get_global_transform_interpolated().basis.z
 	up_direction = get_global_transform_interpolated().basis.y
@@ -18,7 +20,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	
 	# Zooming
 	if Input.is_action_just_pressed("scroll_up"):
 		if self.global_position.y - forward_direction.y * zoom_speed * delta > 0:
@@ -32,7 +33,7 @@ func _process(delta: float) -> void:
 	
 	# Panning
 	if Input.is_action_pressed("left_click"):
-		self.global_position += mouse_pos_diff.y * Vector3.FORWARD * pan_speed * delta
+		self.global_position -= mouse_pos_diff.y * Vector3.FORWARD * pan_speed * delta
 		self.global_position += mouse_pos_diff.x * Vector3.RIGHT * pan_speed * delta
 		
 		if get_viewport().get_mouse_position().x > Global.screen_size.x:
@@ -49,4 +50,24 @@ func _process(delta: float) -> void:
 		self.rotate_x(mouse_pos_diff.y * orbit_speed * delta)
 		self.global_rotation_degrees.x = clampf(self.global_rotation_degrees.x, -90, 0)
 	
+	# Update mouse position
+	mouse_3d_position = get_3d_mouse_position()
+	$MouseMarker.global_position = mouse_3d_position
+	
+	
 	prev_mouse_pos = get_viewport().get_mouse_position()
+	
+	
+
+
+## Gets the corresponding mouse position in 3d space,
+## if there is no intersection of the mouse, returns the end of the ray
+func get_3d_mouse_position() -> Vector3:
+	var origin: Vector3 = self.project_ray_origin(new_mouse_pos)
+	var direction: Vector3 = self.project_ray_normal(new_mouse_pos)
+	var end: Vector3 = origin + (direction * self.far)
+	var query = PhysicsRayQueryParameters3D.create(origin, end)
+	
+	var result: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	
+	return result.get("position", end)

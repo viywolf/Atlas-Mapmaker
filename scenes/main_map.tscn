@@ -3,10 +3,21 @@
 [ext_resource type="Texture2D" uid="uid://cexxkr3k68m6d" path="res://icon.svg" id="1_whrjg"]
 [ext_resource type="Script" uid="uid://d2onciuvoc0vt" path="res://scenes/main_camera.gd" id="2_1xo34"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_ri3yy"]
+radius = 0.1
+height = 0.2
+
 [sub_resource type="BoxMesh" id="BoxMesh_1xo34"]
 size = Vector3(1, 0.001, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xo34"]
+size = Vector3(1, 0.001, 1)
+
 [node name="MainMap" type="Node3D" unique_id=1978446511]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=914179128]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=656879932]
 billboard = 1
@@ -21,6 +32,15 @@ texture = ExtResource("1_whrjg")
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 1.5950656, 2.225388)
 script = ExtResource("2_1xo34")
 
+[node name="MouseMarker" type="MeshInstance3D" parent="MainCamera" unique_id=794905490]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, -0.2686733, -2.7247753)
+mesh = SubResource("SphereMesh_ri3yy")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1640059318]
-transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, -9.485205, 0)
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, -0.7104937, 0)
 mesh = SubResource("BoxMesh_1xo34")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=922428052]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=472589339]
+shape = SubResource("BoxShape3D_1xo34")
