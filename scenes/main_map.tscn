@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dl1jdifnvimk3" path="res://scenes/symbols/symbol_placer.gd" id="2_eqscl"]
 [ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="5_kdyc3"]
 [ext_resource type="Script" uid="uid://c67c384bpxp13" path="res://ui/map_edit_panel.gd" id="6_4synu"]
+[ext_resource type="Script" uid="uid://dxhr2v71nrncd" path="res://ui/gui.gd" id="6_cyf2o"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_ri3yy"]
 radius = 0.1
@@ -60,6 +61,7 @@ anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 theme = ExtResource("5_kdyc3")
+script = ExtResource("6_cyf2o")
 
 [node name="Button" type="Button" parent="CanvasLayer/GUI" unique_id=1699515402]
 custom_minimum_size = Vector2(80, 80)
@@ -70,84 +72,94 @@ offset_right = 91.0
 offset_bottom = 89.0
 text = "="
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/GUI" unique_id=11315129]
+[node name="Toolbar" type="PanelContainer" parent="CanvasLayer/GUI" unique_id=11315129]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 134.0
 offset_right = 91.0
 offset_bottom = 214.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/PanelContainer" unique_id=2111801898]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/Toolbar" unique_id=2111801898]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=2119023820]
+[node name="Button" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=2119023820]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 text = "Terrain
 Brush"
 
-[node name="Button4" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=1897284900]
+[node name="Button4" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=1897284900]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 text = "Symbol 
 Brush"
 
-[node name="Button2" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=2040532109]
+[node name="Button2" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=2040532109]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 text = "Eraser"
 
-[node name="Button3" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=1530971522]
+[node name="Button3" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=1530971522]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 text = "Text"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUI" unique_id=525455574]
-custom_minimum_size = Vector2(1920, 1080)
+[node name="MapEditPanel" type="Panel" parent="CanvasLayer/GUI" unique_id=1708989642]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Spacer" type="Control" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1936815117]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Spacer2" type="Control" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1889154606]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="MapEditPanel" type="Panel" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1708989642]
-layout_mode = 2
+offset_left = 1282.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 size_flags_horizontal = 3
 script = ExtResource("6_4synu")
 
-[node name="CloseButton" type="Button" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel" unique_id=610347657]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 0
-offset_left = 563.0
-offset_top = 14.0
-offset_right = 613.0
-offset_bottom = 64.0
-text = "X"
-
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel" unique_id=1520159002]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/MapEditPanel" unique_id=1520159002]
 layout_mode = 0
 offset_right = 638.0
 offset_bottom = 1080.0
 size_flags_horizontal = 17
 size_flags_vertical = 17
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel/ScrollContainer" unique_id=489603786]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GUI/MapEditPanel/ScrollContainer" unique_id=489603786]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/MapEditPanel/ScrollContainer/MarginContainer" unique_id=2133170161]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel/ScrollContainer/MarginContainer" unique_id=2133170161]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Title" type="Label" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=598395395]
+[node name="Title" type="Label" parent="CanvasLayer/GUI/MapEditPanel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=598395395]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 text = "Map Edit Menu"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/GUI/MapEditPanel" unique_id=610347657]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 60.0
+offset_bottom = 1040.0
+text = ">
+>
+>"
+
+[node name="OpenButton" type="Button" parent="CanvasLayer/GUI" unique_id=1042113970]
+visible = false
+custom_minimum_size = Vector2(50, 1000)
+layout_mode = 0
+offset_left = 1871.0
+offset_top = 40.0
+offset_right = 1921.0
+offset_bottom = 1040.0
+text = "<
+<
+<"
+
+[connection signal="menu_closed" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_closed"]
+[connection signal="menu_opened" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_opened"]
+[connection signal="pressed" from="CanvasLayer/GUI/MapEditPanel/CloseButton" to="CanvasLayer/GUI/MapEditPanel" method="_on_close_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/GUI/OpenButton" to="CanvasLayer/GUI" method="_on_open_button_pressed"]

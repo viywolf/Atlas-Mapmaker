@@ -1,5 +1,8 @@
 extends Panel
 
+signal menu_opened
+signal menu_closed
+
 @onready var symbol_select_category_scene: PackedScene = preload("res://ui/symbol_select_category.tscn")
 @onready var v_box_container: VBoxContainer = $ScrollContainer/MarginContainer/VBoxContainer
 
@@ -15,3 +18,15 @@ func add_category() -> void:
 	v_box_container.add_child(new_category)
 	new_category.add_new_button(category_texture)
 	new_category.add_new_button(category_texture)
+
+
+func _on_close_button_pressed() -> void:
+	var tween := get_tree().create_tween()
+	tween.tween_property(self, "position:x", Global.screen_size.x + self.size.x, 0.2)
+	menu_closed.emit()
+	
+
+func open_self() -> void:
+	var tween := get_tree().create_tween()
+	tween.tween_property(self, "position:x", Global.screen_size.x - self.size.x, 0.2)
+	menu_opened.emit()
