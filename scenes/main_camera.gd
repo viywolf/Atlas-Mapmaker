@@ -29,7 +29,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	
 	# Update mouse variables
 	new_mouse_pos = get_viewport().get_mouse_position()
 	var mouse_pos_diff: Vector2 = prev_mouse_pos - new_mouse_pos

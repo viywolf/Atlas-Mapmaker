@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cexxkr3k68m6d" path="res://icon.svg" id="1_whrjg"]
 [ext_resource type="Script" uid="uid://d2onciuvoc0vt" path="res://scenes/main_camera.gd" id="2_1xo34"]
 [ext_resource type="Script" uid="uid://dl1jdifnvimk3" path="res://scenes/symbols/symbol_placer.gd" id="2_eqscl"]
+[ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="5_kdyc3"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_ri3yy"]
 radius = 0.1
@@ -48,4 +49,162 @@ texture = ExtResource("1_whrjg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.80564916)
 centered = false
 billboard = 1
+texture = ExtResource("1_whrjg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=77083562]
+
+[node name="GUI" type="Control" parent="CanvasLayer" unique_id=1785436381]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme = ExtResource("5_kdyc3")
+
+[node name="Button" type="Button" parent="CanvasLayer/GUI" unique_id=1699515402]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 91.0
+offset_bottom = 89.0
+text = "="
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/GUI" unique_id=11315129]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 134.0
+offset_right = 91.0
+offset_bottom = 214.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/PanelContainer" unique_id=2111801898]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=2119023820]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Terrain
+Brush"
+
+[node name="Button4" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=1897284900]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Symbol 
+Brush"
+
+[node name="Button2" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=2040532109]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Eraser"
+
+[node name="Button3" type="Button" parent="CanvasLayer/GUI/PanelContainer/VBoxContainer" unique_id=1530971522]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Text"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUI" unique_id=525455574]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Spacer" type="Control" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1936815117]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer2" type="Control" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1889154606]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1708989642]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/GUI/HBoxContainer/Panel" unique_id=610347657]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 563.0
+offset_top = 14.0
+offset_right = 613.0
+offset_bottom = 64.0
+text = "X"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel" unique_id=1520159002]
+layout_mode = 0
+offset_right = 638.0
+offset_bottom = 1080.0
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer" unique_id=489603786]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer" unique_id=2133170161]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=598395395]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Edit Menu"
+
+[node name="Category" type="Control" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=543477789]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category" unique_id=193035093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer" unique_id=284007207]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Spacer2" type="Control" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=1967718990]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CatergoryLabel" type="Label" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=1871296249]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Trees"
+
+[node name="EditButton" type="Button" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=732862583]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Edit"
+
+[node name="Spacer" type="Control" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=1258335056]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer" unique_id=1855223472]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer" unique_id=1462645721]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=816085066]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer/HBoxContainer/CenterContainer" unique_id=906718560]
+custom_minimum_size = Vector2(150, 146)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer/HBoxContainer/CenterContainer/Button" unique_id=1317228138]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 140.0
+offset_bottom = 136.0
+mouse_filter = 2
 texture = ExtResource("1_whrjg")
