@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://d2onciuvoc0vt" path="res://scenes/main_camera.gd" id="2_1xo34"]
 [ext_resource type="Script" uid="uid://dl1jdifnvimk3" path="res://scenes/symbols/symbol_placer.gd" id="2_eqscl"]
 [ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="5_kdyc3"]
+[ext_resource type="Script" uid="uid://c67c384bpxp13" path="res://ui/map_edit_panel.gd" id="6_4synu"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_ri3yy"]
 radius = 0.1
@@ -115,11 +116,12 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Panel" type="Panel" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1708989642]
+[node name="MapEditPanel" type="Panel" parent="CanvasLayer/GUI/HBoxContainer" unique_id=1708989642]
 layout_mode = 2
 size_flags_horizontal = 3
+script = ExtResource("6_4synu")
 
-[node name="CloseButton" type="Button" parent="CanvasLayer/GUI/HBoxContainer/Panel" unique_id=610347657]
+[node name="CloseButton" type="Button" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel" unique_id=610347657]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 0
 offset_left = 563.0
@@ -128,83 +130,24 @@ offset_right = 613.0
 offset_bottom = 64.0
 text = "X"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel" unique_id=1520159002]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel" unique_id=1520159002]
 layout_mode = 0
 offset_right = 638.0
 offset_bottom = 1080.0
 size_flags_horizontal = 17
 size_flags_vertical = 17
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer" unique_id=489603786]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel/ScrollContainer" unique_id=489603786]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer" unique_id=2133170161]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel/ScrollContainer/MarginContainer" unique_id=2133170161]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Title" type="Label" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=598395395]
+[node name="Title" type="Label" parent="CanvasLayer/GUI/HBoxContainer/MapEditPanel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=598395395]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-text = "Edit Menu"
-
-[node name="Category" type="Control" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" unique_id=543477789]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category" unique_id=193035093]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer" unique_id=284007207]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-
-[node name="Spacer2" type="Control" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=1967718990]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="CatergoryLabel" type="Label" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=1871296249]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Trees"
-
-[node name="EditButton" type="Button" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=732862583]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Edit"
-
-[node name="Spacer" type="Control" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/HBoxContainer" unique_id=1258335056]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer" unique_id=1855223472]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer" unique_id=1462645721]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=816085066]
-layout_mode = 2
-
-[node name="Button" type="Button" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer/HBoxContainer/CenterContainer" unique_id=906718560]
-custom_minimum_size = Vector2(150, 146)
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUI/HBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer/Category/VBoxContainer/ScrollContainer/HBoxContainer/CenterContainer/Button" unique_id=1317228138]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 8.0
-offset_right = 140.0
-offset_bottom = 136.0
-mouse_filter = 2
-texture = ExtResource("1_whrjg")
+text = "Map Edit Menu"

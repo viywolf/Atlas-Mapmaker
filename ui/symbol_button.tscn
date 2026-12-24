@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3mlqnnrsb7sp"]
+
+[ext_resource type="Script" uid="uid://dtvibfblfnjtk" path="res://ui/symbol_button.gd" id="1_2e5wd"]
+[ext_resource type="Texture2D" uid="uid://cexxkr3k68m6d" path="res://icon.svg" id="1_cy0eg"]
+
+[node name="SymbolButton" type="CenterContainer" unique_id=1507185532]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2e5wd")
+
+[node name="Button" type="Button" parent="." unique_id=763540035]
+custom_minimum_size = Vector2(150, 146)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=7774785]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_cy0eg")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
