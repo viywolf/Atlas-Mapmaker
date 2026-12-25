@@ -28,7 +28,6 @@ func add_category(category_name: String, category_dict: Dictionary) -> void:
 		var variant_images: Array
 		for i in range(symbol_variants.size()):
 			variant_images.push_back(load(symbol_variants[i]))
-		print("Set %s to %s" % [symbol_name, variant_images])
 		new_category.variants.set(symbol_name, variant_images)
 		
 	new_category.add_all_buttons()

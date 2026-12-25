@@ -5,6 +5,9 @@ signal clicked_in_3d_space(position_3d: Vector3)
 var zoom_speed: float = 10
 var pan_speed: float = 0.2
 var orbit_speed: float = 0.2
+## A modifier for how much the zoom distance affects panning speed
+var zoom_modifier: float = 0.5
+var zoom_modifier_exponent: float = 1.2
 
 var forward_direction: Vector3
 var up_direction: Vector3 # Not used
@@ -47,14 +50,17 @@ func _process(delta: float) -> void:
 	# Zooming
 	if Input.is_action_just_pressed("scroll_up"):
 		if self.global_position.y - forward_direction.y * zoom_speed * delta > 0:
-			self.global_position -= forward_direction * zoom_speed * delta
+			self.global_position.y -= forward_direction.y * zoom_speed * pow(self.global_position.y * zoom_modifier, zoom_modifier_exponent) * delta
 	if Input.is_action_just_pressed("scroll_down"):
-		self.global_position += forward_direction * zoom_speed * delta
+		self.global_position.y += forward_direction.y * zoom_speed * pow(self.global_position.y * zoom_modifier, zoom_modifier_exponent) * delta
+		
+	# Potentially the limit here could be extended higher
+	self.global_position.y = clampf(self.global_position.y, 0, 100)
 	
 	# Panning
 	if Input.is_action_pressed("middle_click"):
-		self.global_position -= mouse_pos_diff.y * Vector3.FORWARD * pan_speed * delta
-		self.global_position += mouse_pos_diff.x * Vector3.RIGHT * pan_speed * delta
+		self.global_position -= mouse_pos_diff.y * Vector3.FORWARD * pan_speed * pow(self.global_position.y * zoom_modifier, zoom_modifier_exponent) * delta 
+		self.global_position += mouse_pos_diff.x * Vector3.RIGHT * pan_speed * pow(self.global_position.y * zoom_modifier, zoom_modifier_exponent) * delta
 		
 		if get_viewport().get_mouse_position().x > Global.screen_size.x:
 			get_viewport().warp_mouse(Vector2(10, get_viewport().get_mouse_position().y))

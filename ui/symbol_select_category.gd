@@ -17,7 +17,6 @@ var variants: Dictionary[String, Array]
 
 func _ready() -> void:
 	catergory_label.text = category_name
-	print(variants)
 
 
 func add_new_button(new_image: Texture2D, symbol_name: String) -> void:
@@ -30,7 +29,6 @@ func add_new_button(new_image: Texture2D, symbol_name: String) -> void:
 
 func add_all_buttons() -> void:
 	for symbol: String in variants.keys():
-		print("%s has %s"%[symbol, variants[symbol]])
 		var symbol_texture: Texture2D = variants[symbol][0]
 		add_new_button(symbol_texture, symbol)
 
