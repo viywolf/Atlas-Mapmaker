@@ -4,9 +4,5 @@
 [ext_resource type="Script" uid="uid://c6hidsbdh664v" path="res://scenes/symbols/symbol.gd" id="1_ckpvs"]
 
 [node name="Symbol" type="Sprite3D" unique_id=1481855154]
-centered = false
-offset = Vector2(-64, 0)
-billboard = 1
-alpha_cut = 2
 texture = ExtResource("1_81om5")
 script = ExtResource("1_ckpvs")

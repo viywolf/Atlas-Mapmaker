@@ -13,20 +13,20 @@ func _ready() -> void:
 	
 func add_category(category_name: String, category_dict: Dictionary) -> void:
 	var new_category: Control = symbol_select_category_scene.instantiate()
-	new_category.category_name = category_name
+	new_category.category_name = category_name.capitalize()
 	v_box_container.add_child(new_category)
 	
 	for symbol_name: String in category_dict.keys():
-		#print(category_dict)
-		var symbol_varients: Array = category_dict[symbol_name]
-		if symbol_varients.size() == 0:
+		print(category_dict)
+		var symbol_variants: Array = category_dict[symbol_name]
+		if symbol_variants.size() == 0:
 			printerr("Symbol " + str(symbol_name) + " has no varients assigned to it")
 			return
 			
 		# Load all variants
 		var variant_images: Array
-		for i in range(symbol_varients.size()):
-			variant_images.push_back(load(symbol_varients[i]))
+		for i in range(symbol_variants.size()):
+			variant_images.push_back(symbol_variants[i])
 		new_category.variants.set(symbol_name, variant_images)
 		
 	new_category.add_all_buttons()
