@@ -3,6 +3,9 @@ extends Control
 @export var category_name: String
 @export var category_id: int
 
+## Holds the variants for each symbol in this category as Texture2D, in a dictionary String: Texture2D
+var variants: Dictionary[String, Array]
+
 @onready var symbol_button_scene: PackedScene = preload("res://ui/symbol_button.tscn")
 @onready var catergory_label: Label = $VBoxContainer/HBoxContainer/CatergoryLabel
 @onready var h_box_container: HBoxContainer = $VBoxContainer/ScrollContainer/HBoxContainer
@@ -18,6 +21,14 @@ func add_new_button(new_image: Texture2D) -> void:
 	new_button.update_icon(new_image)
 	
 	# new_button.pressed.connect()
+
+
+func add_all_buttons() -> void:
+	for symbol: String in variants.keys():
+		var symbol_texture: Texture2D = variants[symbol][0]
+		add_new_button(symbol_texture)
+		print(symbol_texture)
+
 
 func _on_edit_button_pressed() -> void:
 	# Open edit menu
