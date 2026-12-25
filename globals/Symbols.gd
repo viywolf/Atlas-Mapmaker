@@ -16,6 +16,9 @@ var symbols: Dictionary[String, Dictionary] = {
 			"res://assets/symbols/trees/Tree1.svg",
 			"res://assets/symbols/trees/Tree2.svg",
 			"res://assets/symbols/trees/Tree3.svg",
+		],
+		"sajifsa" : [
+			"res://assets/symbols/trees/Tree1.svg",
 		]
 	}
 }

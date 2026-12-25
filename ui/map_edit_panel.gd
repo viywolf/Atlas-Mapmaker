@@ -2,6 +2,7 @@ extends Panel
 
 signal menu_opened
 signal menu_closed
+signal symbol_selected(symbol_category: String, symbol_name: String)
 
 @onready var symbol_select_category_scene: PackedScene = preload("res://ui/symbol_select_category.tscn")
 @onready var v_box_container: VBoxContainer = $ScrollContainer/MarginContainer/VBoxContainer
@@ -17,7 +18,7 @@ func add_category(category_name: String, category_dict: Dictionary) -> void:
 	v_box_container.add_child(new_category)
 	
 	for symbol_name: String in category_dict.keys():
-		print(category_dict)
+		# Array of file paths
 		var symbol_variants: Array = category_dict[symbol_name]
 		if symbol_variants.size() == 0:
 			printerr("Symbol " + str(symbol_name) + " has no varients assigned to it")
@@ -26,10 +27,12 @@ func add_category(category_name: String, category_dict: Dictionary) -> void:
 		# Load all variants
 		var variant_images: Array
 		for i in range(symbol_variants.size()):
-			variant_images.push_back(symbol_variants[i])
+			variant_images.push_back(load(symbol_variants[i]))
+		print("Set %s to %s" % [symbol_name, variant_images])
 		new_category.variants.set(symbol_name, variant_images)
 		
 	new_category.add_all_buttons()
+	new_category.pressed_symbol_button.connect(_pressed_symbol_button)
 
 
 func add_all_categories() -> void:
@@ -47,3 +50,7 @@ func open_self() -> void:
 	var tween := get_tree().create_tween()
 	tween.tween_property(self, "position:x", Global.screen_size.x - self.size.x, 0.2)
 	menu_opened.emit()
+
+
+func _pressed_symbol_button(symbol_category: String, symbol_name: String) -> void:
+	symbol_selected.emit(symbol_category, symbol_name)
