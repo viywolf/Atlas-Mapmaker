@@ -84,27 +84,34 @@ offset_top = 134.0
 offset_right = 91.0
 offset_bottom = 214.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/Toolbar" unique_id=2111801898]
+[node name="ToolboxVBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/Toolbar" unique_id=2111801898]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=2119023820]
-custom_minimum_size = Vector2(80, 80)
-layout_mode = 2
-text = "Terrain
-Brush"
-
-[node name="Button4" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=1897284900]
+[node name="SymbolBrushButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=1897284900]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 text = "Symbol 
 Brush"
 
-[node name="Button2" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=2040532109]
+[node name="SymbolEraserButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=2040532109]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Eraser"
+text = "Symbol
+Eraser"
 
-[node name="Button3" type="Button" parent="CanvasLayer/GUI/Toolbar/VBoxContainer" unique_id=1530971522]
+[node name="TerrainBrushButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=2119023820]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Terrain
+Brush"
+
+[node name="TerrainEraserButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=2008187223]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Terrain
+Eraser"
+
+[node name="TextButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=1530971522]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 text = "Text"
@@ -192,7 +199,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL" unique_id=347460833]
+[node name="BrushSizeLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL" unique_id=347460833]
 layout_mode = 2
 text = "Brush Size: 5"
 
@@ -208,7 +215,7 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL2" unique_id=977382405]
+[node name="ScatterLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL2" unique_id=977382405]
 layout_mode = 2
 text = "Scatter No.: 5"
 

@@ -4,8 +4,20 @@ extends Node3D
 @onready var mouse_marker: Node3D = $MouseMarker
 @onready var area_3d: Area3D = $MouseMarker/Area3D
 
+enum BrushMode{
+	SYMBOL_BRUSH,
+	SYMBOL_ERASER,
+	TERRAIN_BRUSH,
+	TERRAIN_ERASER,
+	TEXT,
+}
+
+var brush_mode: BrushMode
+
+# TODO separate teh size so it saves depending on eraser/brush
 var brush_size: float = 1
-var scatter_num: int = 1
+var scatter_cooldown: float = 1
+var scatter_timer: float = 0
 
 ## Currently selected symbol type, array which contains all the variants of that type
 ## Remember to duplicate the array so the original is not modified
@@ -19,8 +31,15 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	mouse_marker.global_position = get_3d_position_from_2d_position(get_viewport().get_mouse_position())
 	
+	scatter_timer -= 1
+	
 	if Input.is_action_pressed("left_click"):
-		place_symbols(get_viewport().get_mouse_position(), scatter_num, brush_size)
+		if brush_mode == BrushMode.SYMBOL_BRUSH:
+			if scatter_timer <= 0:
+				place_symbols(get_viewport().get_mouse_position(), brush_size)
+				scatter_timer = scatter_cooldown
+		elif brush_mode == BrushMode.SYMBOL_ERASER:
+			erase_symbols(get_viewport().get_mouse_position(), brush_size)
 		
 		
 func load_paths_in_array() -> void:
@@ -40,7 +59,6 @@ func get_3d_position_from_2d_position(position_2d: Vector2) -> Vector3:
 	
 	return result.get("position", end)
 
-# TODO for some reason sometimes it is placed at the original spot??
 ## Creates a temporary area3D node at pos_to_check, and checks
 ## if it is overlapping something other than the floor,
 ## if so, then return false
@@ -79,19 +97,14 @@ func place_symbol(pos_to_place: Vector3) -> void:
 
 ## Calls place_symbol on random positions centered around a centre position
 ## centre position should be the mouse position
-func place_symbols(centre_position: Vector2, num_to_place: int, brush_radius: float) -> void:
+func place_symbols(centre_position: Vector2, brush_radius: float) -> void:
 	# If the brush radius is 0, place one symbol at the mouse position
 	if brush_radius == 0:
 		place_symbol(get_3d_position_from_2d_position(get_viewport().get_mouse_position()))
-	var places_to_place: Array[Vector3]
-	for i in range(num_to_place):
-		# Make the circle preview proportional to the brushsize so this works
-		var aimed_pos_2d := Vector2(centre_position.x + randf_range(-brush_radius, brush_radius), centre_position.y + randf_range(-brush_radius, brush_radius))
-		var new_pos: Vector3 = get_3d_position_from_2d_position(aimed_pos_2d)
-		places_to_place.push_back(new_pos)
-		
-	for i in range(places_to_place.size()):
-		place_symbol(places_to_place[i])
+	
+	var aimed_pos_2d := Vector2(centre_position.x + randf_range(-brush_radius, brush_radius), centre_position.y + randf_range(-brush_radius, brush_radius))
+	var new_pos: Vector3 = get_3d_position_from_2d_position(aimed_pos_2d)
+	place_symbol(new_pos)
 
 
 func create_symbol(symbol_variant_index: int) -> Symbol:
@@ -100,15 +113,50 @@ func create_symbol(symbol_variant_index: int) -> Symbol:
 	return new_symbol
 
 
+func erase_symbols(centre_position: Vector2, brush_radius: float) -> void:
+	var temp_area := Area3D.new()
+	var area_coll := CollisionShape3D.new()
+	area_coll.shape = SphereShape3D.new()
+	area_coll.shape.radius = brush_radius
+	temp_area.add_child(area_coll)
+	
+	self.add_child(temp_area)
+	temp_area.global_position = get_3d_position_from_2d_position(centre_position)
+	
+	await get_tree().physics_frame
+	
+	for area in temp_area.get_overlapping_areas():
+		if area.get_parent() is Symbol:
+			area.get_parent().queue_free()
+			
+			
+	temp_area.queue_free()
+
+
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
 	currently_selected_symbol_type = Symbols.symbols[symbol_category.to_snake_case()][symbol_name.to_snake_case()].duplicate()
 	load_paths_in_array()
 
 
 func change_brush_size(new_value: float) -> void:
-	$MouseMarker/BrushCircle.scale = Vector3.ONE * new_value
+	# change this to a 2d node
+	$MouseMarker/BrushCircle.scale = Vector3.ONE * new_value / 2
 	brush_size = new_value
 
 
 func change_scatter_no(new_value: float) -> void:
-	scatter_num = floor(new_value)
+	scatter_cooldown = 100 / new_value
+
+
+func swap_brush(brush_index: int) -> void:
+	match brush_index:
+		0:
+			brush_mode = BrushMode.SYMBOL_BRUSH
+		1:
+			brush_mode = BrushMode.SYMBOL_ERASER
+		2:
+			brush_mode = BrushMode.TERRAIN_BRUSH
+		3:
+			brush_mode = BrushMode.TERRAIN_ERASER
+		4:
+			brush_mode = BrushMode.TEXT
