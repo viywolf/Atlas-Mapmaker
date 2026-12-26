@@ -9,3 +9,4 @@ extends Node3D
 func _ready() -> void:
 	map_edit_panel.symbol_selected.connect(symbol_placer.change_active_symbol_set)
 	brush_control_panel.brush_size_slider.value_changed.connect(symbol_placer.change_brush_size)
+	brush_control_panel.scatter_no_slider.value_changed.connect(symbol_placer.change_scatter_no)

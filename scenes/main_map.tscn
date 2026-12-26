@@ -200,9 +200,26 @@ text = "Brush Size: 5"
 layout_mode = 2
 
 [node name="BrushSizeSlider" type="HSlider" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer" unique_id=983274207]
-custom_minimum_size = Vector2(600, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="TEMPPANEL2" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1396770092]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL2" unique_id=977382405]
+layout_mode = 2
+text = "Scatter No.: 5"
+
+[node name="CenterContainer2" type="CenterContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=235534824]
+layout_mode = 2
+
+[node name="ScatterNoSlider" type="HSlider" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer2" unique_id=552094134]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+min_value = 1.0
+value = 1.0
 
 [connection signal="menu_closed" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_closed"]
 [connection signal="menu_opened" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_opened"]
