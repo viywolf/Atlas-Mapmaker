@@ -3,6 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://cexxkr3k68m6d" path="res://icon.svg" id="1_81om5"]
 [ext_resource type="Script" uid="uid://c6hidsbdh664v" path="res://scenes/symbols/symbol.gd" id="1_ckpvs"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_81om5"]
+
 [node name="Symbol" type="Sprite3D" unique_id=1481855154]
 texture = ExtResource("1_81om5")
 script = ExtResource("1_ckpvs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=305632193]
+shape = SubResource("BoxShape3D_81om5")
