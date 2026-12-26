@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b3mlqnnrsb7sp"]
 
 [ext_resource type="Script" uid="uid://dtvibfblfnjtk" path="res://ui/symbol_button.gd" id="1_2e5wd"]
-[ext_resource type="Texture2D" uid="uid://khe3wbdea8vx" path="res://assets/symbols/trees/Tree1.svg" id="2_2e5wd"]
 
 [node name="SymbolButton" type="CenterContainer" unique_id=1507185532]
 offset_right = 150.0
@@ -16,7 +15,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_2e5wd")
 expand_mode = 3
 stretch_mode = 5
 

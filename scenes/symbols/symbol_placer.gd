@@ -10,7 +10,6 @@ func _ready() -> void:
 	currently_selected_symbol_type = Symbols.symbols["trees"]["oak_trees"].duplicate()
 	load_paths_in_array()
 		
-		
 func load_paths_in_array() -> void:
 	for i in range(currently_selected_symbol_type.size()):
 		currently_selected_symbol_type[i] = load(currently_selected_symbol_type[i])
@@ -29,5 +28,5 @@ func get_symbol(symbol_variant_index: int) -> Symbol:
 
 
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
-	currently_selected_symbol_type = Symbols.symbols[symbol_category.to_lower()][symbol_name.to_lower()].duplicate()
+	currently_selected_symbol_type = Symbols.symbols[symbol_category.to_snake_case()][symbol_name.to_snake_case()].duplicate()
 	load_paths_in_array()
