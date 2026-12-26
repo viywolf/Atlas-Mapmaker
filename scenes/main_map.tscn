@@ -6,13 +6,20 @@
 [ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="5_kdyc3"]
 [ext_resource type="Script" uid="uid://c67c384bpxp13" path="res://ui/map_edit_panel.gd" id="6_4synu"]
 [ext_resource type="Script" uid="uid://dxhr2v71nrncd" path="res://ui/gui.gd" id="6_cyf2o"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_ri3yy"]
-radius = 0.1
-height = 0.2
+[ext_resource type="Script" uid="uid://dg54l7nwx42ij" path="res://ui/brush_control_panel.gd" id="7_cyf2o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1xo34"]
 size = Vector3(1, 0.001, 1)
+
+[sub_resource type="Gradient" id="Gradient_4synu"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.68508285, 0.71270716)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4synu"]
+gradient = SubResource("Gradient_4synu")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="MainMap" type="Node3D" unique_id=1978446511]
 script = ExtResource("1_uxg3y")
@@ -25,10 +32,6 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.275601, -0.43904078)
 script = ExtResource("2_1xo34")
 
-[node name="MouseMarker" type="MeshInstance3D" parent="MainCamera" unique_id=794905490]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, -0.26867342, -0.11527681)
-mesh = SubResource("SphereMesh_ri3yy")
-
 [node name="Floor" type="StaticBody3D" parent="." unique_id=922428052]
 transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, 0.07266307, 0)
 
@@ -38,6 +41,13 @@ shape = SubResource("BoxShape3D_1xo34")
 
 [node name="SymbolPlacer" type="Node3D" parent="." unique_id=352831251]
 script = ExtResource("2_eqscl")
+
+[node name="MouseMarker" type="Node3D" parent="SymbolPlacer" unique_id=94817378]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.8660254, 0, -0.8660254, 0.49999997, 0, 4.160324, -0.17036736)
+
+[node name="BrushCircle" type="Sprite3D" parent="SymbolPlacer/MouseMarker" unique_id=315826511]
+billboard = 1
+texture = SubResource("GradientTexture2D_4synu")
 
 [node name="PlacedSymbols" type="Node3D" parent="SymbolPlacer" unique_id=1673227899]
 
@@ -147,7 +157,49 @@ text = "<
 <
 <"
 
+[node name="BrushControlPanel" type="Control" parent="CanvasLayer" unique_id=1781179033]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_cyf2o")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/BrushControlPanel" unique_id=1354899064]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 963.0
+offset_right = 944.0
+offset_bottom = 1025.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer" unique_id=1393913874]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer" unique_id=788193996]
+layout_mode = 2
+
+[node name="TEMPPANEL" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1330609355]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL" unique_id=347460833]
+layout_mode = 2
+text = "Brush Size: 5"
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=672609725]
+layout_mode = 2
+
+[node name="BrushSizeSlider" type="HSlider" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer" unique_id=983274207]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
 [connection signal="menu_closed" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_closed"]
 [connection signal="menu_opened" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_opened"]
 [connection signal="pressed" from="CanvasLayer/GUI/MapEditPanel/CloseButton" to="CanvasLayer/GUI/MapEditPanel" method="_on_close_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/GUI/OpenButton" to="CanvasLayer/GUI" method="_on_open_button_pressed"]
+[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer/BrushSizeSlider" to="CanvasLayer/BrushControlPanel" method="_on_brush_size_slider_value_changed"]

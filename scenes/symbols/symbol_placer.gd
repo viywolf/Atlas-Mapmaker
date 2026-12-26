@@ -1,6 +1,10 @@
 extends Node3D
 
 @onready var placed_symbols: Node3D = $PlacedSymbols
+@onready var mouse_marker: Node3D = $MouseMarker
+
+# Painting variables
+var place_cooldown: float = 0
 
 ## Currently selected symbol type, array which contains all the variants of that type
 ## Remember to duplicate the array so the original is not modified
@@ -10,9 +14,37 @@ func _ready() -> void:
 	currently_selected_symbol_type = Symbols.symbols["trees"]["oak_trees"].duplicate()
 	load_paths_in_array()
 		
+		
+func _process(delta: float) -> void:
+	mouse_marker.global_position = get_3d_mouse_position()
+	
+	
+	# Placing symbols
+	place_cooldown -= delta
+	
+	if Input.is_action_pressed("left_click"):
+		if place_cooldown <= 0:
+			place_symbol(mouse_marker.global_position)
+			place_cooldown = randf_range(0, 0.5)
+		
+		
 func load_paths_in_array() -> void:
 	for i in range(currently_selected_symbol_type.size()):
 		currently_selected_symbol_type[i] = load(currently_selected_symbol_type[i])
+
+
+## Gets the corresponding mouse position in 3d space,
+## if there is no intersection of the mouse, returns the end of the ray
+func get_3d_mouse_position() -> Vector3:
+	var origin: Vector3 = get_viewport().get_camera_3d().project_ray_origin(get_viewport().get_mouse_position())
+	var direction: Vector3 = get_viewport().get_camera_3d().project_ray_normal(get_viewport().get_mouse_position())
+	var end: Vector3 = origin + (direction * get_viewport().get_camera_3d().far)
+	var query = PhysicsRayQueryParameters3D.create(origin, end)
+	
+	var result: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	
+	return result.get("position", end)
+
 
 ## Places a symbol from currently_selected_symbol_type where the mouse is at, connected from MainCamera via MainMap
 func place_symbol(pos_to_place: Vector3) -> void:
@@ -30,3 +62,7 @@ func get_symbol(symbol_variant_index: int) -> Symbol:
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
 	currently_selected_symbol_type = Symbols.symbols[symbol_category.to_snake_case()][symbol_name.to_snake_case()].duplicate()
 	load_paths_in_array()
+
+
+func change_brush_size(new_value: float) -> void:
+	pass

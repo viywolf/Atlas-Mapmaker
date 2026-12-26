@@ -1,7 +1,5 @@
 extends Camera3D
 
-signal clicked_in_3d_space(position_3d: Vector3)
-
 var zoom_speed: float = 10
 var pan_speed: float = 0.2
 var orbit_speed: float = 0.2
@@ -21,9 +19,6 @@ var mouse_3d_position: Vector3
 var hold_time: float = 0
 var hold_time_threshold: float = 0.2
 
-# Painting variables
-var place_cooldown: float = 0
-
 
 func _ready() -> void:
 	forward_direction = get_global_transform_interpolated().basis.z
@@ -35,17 +30,6 @@ func _process(delta: float) -> void:
 	# Update mouse variables
 	new_mouse_pos = get_viewport().get_mouse_position()
 	var mouse_pos_diff: Vector2 = prev_mouse_pos - new_mouse_pos
-	
-	mouse_3d_position = get_3d_mouse_position()
-	$MouseMarker.global_position = mouse_3d_position
-	
-	# Placing symbols
-	place_cooldown -= delta
-	
-	if Input.is_action_pressed("left_click"):
-		if place_cooldown <= 0:
-			self.clicked_in_3d_space.emit(mouse_3d_position)
-			place_cooldown = randf_range(0, 0.5)
 	
 	# Zooming
 	if Input.is_action_just_pressed("scroll_up"):
@@ -79,14 +63,3 @@ func _process(delta: float) -> void:
 	prev_mouse_pos = get_viewport().get_mouse_position()
 	
 	
-## Gets the corresponding mouse position in 3d space,
-## if there is no intersection of the mouse, returns the end of the ray
-func get_3d_mouse_position() -> Vector3:
-	var origin: Vector3 = self.project_ray_origin(new_mouse_pos)
-	var direction: Vector3 = self.project_ray_normal(new_mouse_pos)
-	var end: Vector3 = origin + (direction * self.far)
-	var query = PhysicsRayQueryParameters3D.create(origin, end)
-	
-	var result: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
-	
-	return result.get("position", end)
