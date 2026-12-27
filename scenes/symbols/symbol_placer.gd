@@ -4,6 +4,8 @@ extends Node3D
 @onready var mouse_marker: Node3D = $MouseMarker
 @onready var area_3d: Area3D = $MouseMarker/Area3D
 @onready var brush_circle: Sprite3D = $MouseMarker/BrushCircle
+@onready var terrain_drawer: Node3D = $TerrainDrawer
+
 
 enum BrushMode{
 	SYMBOL_BRUSH,
@@ -13,7 +15,7 @@ enum BrushMode{
 	TEXT,
 }
 
-var brush_mode: BrushMode
+var brush_mode: BrushMode = BrushMode.SYMBOL_BRUSH
 
 # TODO separate teh size so it saves depending on eraser/brush
 var brush_size: float = 30
@@ -41,6 +43,12 @@ func _physics_process(_delta: float) -> void:
 				scatter_timer = scatter_cooldown
 		elif brush_mode == BrushMode.SYMBOL_ERASER:
 			erase_symbols(get_viewport().get_mouse_position(), brush_size)
+		elif brush_mode == BrushMode.TERRAIN_BRUSH:
+			add_terrain(get_viewport().get_mouse_position(), brush_size)
+		elif brush_mode == BrushMode.TERRAIN_ERASER:
+			pass
+		elif brush_mode == BrushMode.TERRAIN_BRUSH:
+			pass
 		
 		
 func load_paths_in_array() -> void:
@@ -135,6 +143,10 @@ func erase_symbols(centre_position: Vector2, brush_radius: float) -> void:
 			
 			
 	temp_area.queue_free()
+
+
+func add_terrain(centre_position: Vector2, brush_radius: float) -> void:
+	terrain_drawer.draw_circle(centre_position, brush_radius)
 
 
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:

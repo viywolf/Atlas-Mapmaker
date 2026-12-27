@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cjocd0m4kufjm" path="res://scenes/main_map.gd" id="1_uxg3y"]
 [ext_resource type="Script" uid="uid://d2onciuvoc0vt" path="res://scenes/main_camera.gd" id="2_1xo34"]
 [ext_resource type="Script" uid="uid://dl1jdifnvimk3" path="res://scenes/symbols/symbol_placer.gd" id="2_eqscl"]
+[ext_resource type="Script" uid="uid://ce0giar2sl6d3" path="res://scenes/terrain_drawer.gd" id="4_64gt2"]
 [ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="5_kdyc3"]
 [ext_resource type="Script" uid="uid://c67c384bpxp13" path="res://ui/map_edit_panel.gd" id="6_4synu"]
 [ext_resource type="Script" uid="uid://dxhr2v71nrncd" path="res://ui/gui.gd" id="6_cyf2o"]
@@ -23,16 +24,12 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_81om5"]
 
+[sub_resource type="ImageTexture" id="ImageTexture_cyf2o"]
+
 [sub_resource type="Gradient" id="Gradient_2xk3c"]
 colors = PackedColorArray(0.06007448, 0.24681488, 0.33568096, 1, 0.30117527, 0.52849966, 0.5907553, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cyf2o"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_64gt2"]
-noise = SubResource("FastNoiseLite_cyf2o")
-color_ramp = SubResource("Gradient_2xk3c")
-seamless = true
-in_3d_space = true
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cyf2o"]
 noise = SubResource("FastNoiseLite_cyf2o")
@@ -75,13 +72,14 @@ shape = SubResource("SphereShape3D_81om5")
 
 [node name="PlacedSymbols" type="Node3D" parent="SymbolPlacer" unique_id=1673227899]
 
-[node name="Terrain" type="Node3D" parent="SymbolPlacer" unique_id=741082430]
+[node name="TerrainDrawer" type="Node3D" parent="SymbolPlacer" unique_id=741082430]
+script = ExtResource("4_64gt2")
 
-[node name="Land" type="Sprite3D" parent="SymbolPlacer/Terrain" unique_id=360669019]
-transform = Transform3D(80, 0, 0, 0, 6.9724646, -79.69558, 0, 79.69558, 6.9724646, 0, 0, 0)
-texture = SubResource("NoiseTexture2D_64gt2")
+[node name="Land" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=360669019]
+transform = Transform3D(20, 0, 0, 0, 1.7431161, -19.923895, 0, 19.923895, 1.7431161, 0, 0.01, 0)
+texture = SubResource("ImageTexture_cyf2o")
 
-[node name="Ocean" type="Sprite3D" parent="SymbolPlacer/Terrain" unique_id=1372712771]
+[node name="Ocean" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=1372712771]
 transform = Transform3D(80, 0, 0, 0, 6.9724646, -79.69558, 0, 79.69558, 6.9724646, 0, 0, 0)
 texture = SubResource("NoiseTexture2D_cyf2o")
 
