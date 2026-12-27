@@ -63,6 +63,7 @@ transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.8660254, 0, -0.8660254, 0.4999
 
 [node name="BrushCircle" type="Sprite3D" parent="SymbolPlacer/MouseMarker" unique_id=315826511]
 billboard = 1
+render_priority = 50
 texture = SubResource("GradientTexture2D_4synu")
 
 [node name="Area3D" type="Area3D" parent="SymbolPlacer/MouseMarker" unique_id=399580898]

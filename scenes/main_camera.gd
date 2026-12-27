@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		self.global_position.y += forward_direction.y * zoom_speed * pow(self.global_position.y * zoom_modifier, zoom_modifier_exponent) * delta
 		
 	# Potentially the limit here could be extended higher
-	self.global_position.y = clampf(self.global_position.y, 0, 100)
+	self.global_position.y = clampf(self.global_position.y, 0, 200)
 	
 	# Panning
 	if Input.is_action_pressed("middle_click"):

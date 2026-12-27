@@ -44,7 +44,9 @@ func _physics_process(_delta: float) -> void:
 		elif brush_mode == BrushMode.SYMBOL_ERASER:
 			erase_symbols(get_viewport().get_mouse_position(), brush_size)
 		elif brush_mode == BrushMode.TERRAIN_BRUSH:
-			add_terrain(get_viewport().get_mouse_position(), brush_size)
+			if scatter_timer <= 0:
+				add_terrain(get_viewport().get_mouse_position(), brush_size)
+				scatter_timer = scatter_cooldown
 		elif brush_mode == BrushMode.TERRAIN_ERASER:
 			pass
 		elif brush_mode == BrushMode.TERRAIN_BRUSH:
