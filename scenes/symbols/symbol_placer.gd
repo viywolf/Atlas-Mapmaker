@@ -3,6 +3,7 @@ extends Node3D
 @onready var placed_symbols: Node3D = $PlacedSymbols
 @onready var mouse_marker: Node3D = $MouseMarker
 @onready var area_3d: Area3D = $MouseMarker/Area3D
+@onready var brush_circle: Sprite3D = $MouseMarker/BrushCircle
 
 enum BrushMode{
 	SYMBOL_BRUSH,
@@ -15,8 +16,8 @@ enum BrushMode{
 var brush_mode: BrushMode
 
 # TODO separate teh size so it saves depending on eraser/brush
-var brush_size: float = 1
-var scatter_cooldown: float = 1
+var brush_size: float = 30
+var scatter_cooldown: float = 0.2
 var scatter_timer: float = 0
 
 ## Currently selected symbol type, array which contains all the variants of that type
@@ -117,7 +118,10 @@ func erase_symbols(centre_position: Vector2, brush_radius: float) -> void:
 	var temp_area := Area3D.new()
 	var area_coll := CollisionShape3D.new()
 	area_coll.shape = SphereShape3D.new()
-	area_coll.shape.radius = brush_radius
+	if brush_radius != 0:
+		area_coll.shape.radius = brush_radius / 10
+	else:
+		area_coll.shape.radius = 0.05
 	temp_area.add_child(area_coll)
 	
 	self.add_child(temp_area)
@@ -139,8 +143,12 @@ func change_active_symbol_set(symbol_category: String, symbol_name: String) -> v
 
 
 func change_brush_size(new_value: float) -> void:
-	# change this to a 2d node
-	$MouseMarker/BrushCircle.scale = Vector3.ONE * new_value / 2
+	if new_value == 0:
+		brush_circle.texture.height = 1
+		brush_circle.texture.width = 1
+	else:
+		brush_circle.texture.height = new_value * 25
+		brush_circle.texture.width = new_value * 25
 	brush_size = new_value
 
 
