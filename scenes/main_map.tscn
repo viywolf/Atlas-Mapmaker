@@ -24,7 +24,7 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_81om5"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_cyf2o"]
+[sub_resource type="ImageTexture" id="ImageTexture_64gt2"]
 
 [sub_resource type="Gradient" id="Gradient_2xk3c"]
 colors = PackedColorArray(0.06007448, 0.24681488, 0.33568096, 1, 0.30117527, 0.52849966, 0.5907553, 1)
@@ -77,7 +77,7 @@ script = ExtResource("4_64gt2")
 
 [node name="Land" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=360669019]
 transform = Transform3D(20, 0, 0, 0, 1.7431161, -19.923895, 0, 19.923895, 1.7431161, 0, 0.01, 0)
-texture = SubResource("ImageTexture_cyf2o")
+texture = SubResource("ImageTexture_64gt2")
 
 [node name="Ocean" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=1372712771]
 transform = Transform3D(80, 0, 0, 0, 6.9724646, -79.69558, 0, 79.69558, 6.9724646, 0, 0, 0)

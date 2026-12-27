@@ -146,7 +146,8 @@ func erase_symbols(centre_position: Vector2, brush_radius: float) -> void:
 
 
 func add_terrain(centre_position: Vector2, brush_radius: float) -> void:
-	terrain_drawer.draw_circle(centre_position, brush_radius)
+	var pos_in_3d := get_3d_position_from_2d_position(centre_position)
+	terrain_drawer.draw_circle(Vector2(pos_in_3d.x, pos_in_3d.z), brush_radius)
 
 
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
