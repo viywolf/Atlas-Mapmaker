@@ -13,8 +13,8 @@ A web version is availiable, as well as a downloadable windows executable.
 - Camera controls: pan, zoom, and tilt
 
 ### Future planned features
-- Save/load
-- Import symbols
+- Save/load as png + as project
+- Import custom symbols (and custom categories)
 - Better symbol customisation
 
 Made in Godot 4.8 with 3d nodes. Assets made in Inkscape.
