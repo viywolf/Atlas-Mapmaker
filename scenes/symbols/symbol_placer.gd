@@ -165,6 +165,8 @@ func erase_terrain(centre_position: Vector2, brush_radius: float) -> void:
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
 	currently_selected_symbol_type = Symbols.symbols[symbol_category.to_snake_case()][symbol_name.to_snake_case()].duplicate()
 	load_paths_in_array()
+	# A symbol button has been pressed, change brush type to symbol brush
+	brush_mode = BrushMode.SYMBOL_BRUSH
 
 
 func change_brush_size(new_value: float) -> void:

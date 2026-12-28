@@ -6,6 +6,7 @@ extends Control
 @onready var map_edit_panel: Panel = $MapEditPanel
 @onready var toolbox_v_box_container: VBoxContainer = $Toolbar/ToolboxVBoxContainer
 
+@onready var main_menu: Control = $MainMenu
 
 
 func _ready() -> void:
@@ -35,3 +36,7 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	Global.mouse_in_ui -= 1
+
+
+func _on_main_menu_button_pressed() -> void:
+	main_menu.open_menu()

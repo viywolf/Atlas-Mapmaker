@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="5_kdyc3"]
 [ext_resource type="Script" uid="uid://c67c384bpxp13" path="res://ui/map_edit_panel.gd" id="6_4synu"]
 [ext_resource type="Script" uid="uid://dxhr2v71nrncd" path="res://ui/gui.gd" id="6_cyf2o"]
+[ext_resource type="Script" uid="uid://crdndajj550ip" path="res://ui/main_menu.gd" id="7_2xk3c"]
 [ext_resource type="Script" uid="uid://dg54l7nwx42ij" path="res://ui/brush_control_panel.gd" id="7_cyf2o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1xo34"]
@@ -45,6 +46,23 @@ noise = SubResource("FastNoiseLite_cyf2o")
 color_ramp = SubResource("Gradient_2xk3c")
 seamless = true
 in_3d_space = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulx81"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="MainMap" type="Node3D" unique_id=1978446511]
 script = ExtResource("1_uxg3y")
@@ -107,6 +125,51 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 theme = ExtResource("5_kdyc3")
 script = ExtResource("6_cyf2o")
+
+[node name="MainMenu" type="Control" parent="CanvasLayer/GUI" unique_id=1518058460]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_2xk3c")
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/GUI/MainMenu" unique_id=1585020055]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/GUI/MainMenu/CenterContainer" unique_id=96280336]
+custom_minimum_size = Vector2(500, 350)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ulx81")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer" unique_id=682518675]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer/MarginContainer" unique_id=88721886]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1693150452]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Key Controls"
+horizontal_alignment = 1
+
+[node name="Explanation" type="Label" parent="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1041951615]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "Left Click: Paint
+Middle Mouse Button: Pan
+Scroll: Zoom
+Right Click: Orbit
+"
+horizontal_alignment = 1
+
+[node name="CloseMainMenuButton" type="Button" parent="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1707400938]
+layout_mode = 2
+text = "Close"
 
 [node name="MainMenuButton" type="Button" parent="CanvasLayer/GUI" unique_id=1699515402]
 custom_minimum_size = Vector2(80, 80)
@@ -272,8 +335,10 @@ layout_mode = 2
 min_value = 1.0
 value = 50.0
 
+[connection signal="pressed" from="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseMainMenuButton" to="CanvasLayer/GUI/MainMenu" method="_on_close_main_menu_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/GUI/MainMenuButton" to="CanvasLayer/GUI" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/GUI/MainMenuButton" to="CanvasLayer/GUI" method="_on_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/GUI/MainMenuButton" to="CanvasLayer/GUI" method="_on_main_menu_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" to="CanvasLayer/GUI" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" to="CanvasLayer/GUI" method="_on_mouse_exited"]
 [connection signal="menu_closed" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_closed"]
