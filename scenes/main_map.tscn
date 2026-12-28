@@ -26,10 +26,19 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="ImageTexture" id="ImageTexture_64gt2"]
 
-[sub_resource type="Gradient" id="Gradient_2xk3c"]
-colors = PackedColorArray(0.06007448, 0.24681488, 0.33568096, 1, 0.30117527, 0.52849966, 0.5907553, 1)
+[sub_resource type="Gradient" id="Gradient_ulx81"]
+colors = PackedColorArray(0.22957397, 0.22424713, 0.23569387, 1, 0.49828476, 0.48830318, 0.4746837, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cyf2o"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_64gt2"]
+noise = SubResource("FastNoiseLite_cyf2o")
+color_ramp = SubResource("Gradient_ulx81")
+seamless = true
+in_3d_space = true
+
+[sub_resource type="Gradient" id="Gradient_2xk3c"]
+colors = PackedColorArray(0.06007448, 0.24681488, 0.33568096, 1, 0.30117527, 0.52849966, 0.5907553, 1)
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cyf2o"]
 noise = SubResource("FastNoiseLite_cyf2o")
@@ -80,8 +89,13 @@ script = ExtResource("4_64gt2")
 transform = Transform3D(20, 0, 0, 0, 1.7431161, -19.923895, 0, 19.923895, 1.7431161, 0, 0.01, 0)
 texture = SubResource("ImageTexture_64gt2")
 
-[node name="Ocean" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=1372712771]
+[node name="OceanMonochrome" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=1372712771]
 transform = Transform3D(80, 0, 0, 0, 6.9724646, -79.69558, 0, 79.69558, 6.9724646, 0, 0, 0)
+texture = SubResource("NoiseTexture2D_64gt2")
+
+[node name="OceanColoured" type="Sprite3D" parent="SymbolPlacer/TerrainDrawer" unique_id=442231656]
+transform = Transform3D(80, 0, 0, 0, 6.9724646, -79.69558, 0, 79.69558, 6.9724646, 0, 0, 0)
+visible = false
 texture = SubResource("NoiseTexture2D_cyf2o")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=77083562]
