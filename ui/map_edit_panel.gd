@@ -30,6 +30,9 @@ func add_category(category_name: String, category_dict: Dictionary) -> void:
 			variant_images.push_back(load(symbol_variants[i]))
 		new_category.variants.set(symbol_name, variant_images)
 		
+	new_category.mouse_entered_child.connect(_on_mouse_entered)
+	new_category.mouse_exited_child.connect(_on_mouse_exited)
+		
 	new_category.add_all_buttons()
 	new_category.pressed_symbol_button.connect(_pressed_symbol_button)
 
@@ -53,3 +56,11 @@ func open_self() -> void:
 
 func _pressed_symbol_button(symbol_category: String, symbol_name: String) -> void:
 	symbol_selected.emit(symbol_category, symbol_name)
+
+
+func _on_mouse_entered() -> void:
+	Global.mouse_in_ui += 1
+
+
+func _on_mouse_exited() -> void:
+	Global.mouse_in_ui -= 1

@@ -37,7 +37,10 @@ func _physics_process(_delta: float) -> void:
 	scatter_timer -= 1
 	
 	if Input.is_action_pressed("left_click"):
-		if brush_mode == BrushMode.SYMBOL_BRUSH:
+		# Mouse is in UI so don't draw on map
+		if Global.mouse_in_ui > 0:
+			pass
+		elif brush_mode == BrushMode.SYMBOL_BRUSH:
 			if scatter_timer <= 0:
 				place_symbols(get_viewport().get_mouse_position(), brush_size)
 				scatter_timer = scatter_cooldown
