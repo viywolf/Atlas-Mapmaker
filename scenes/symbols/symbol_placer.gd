@@ -44,11 +44,14 @@ func _physics_process(_delta: float) -> void:
 		elif brush_mode == BrushMode.SYMBOL_ERASER:
 			erase_symbols(get_viewport().get_mouse_position(), brush_size)
 		elif brush_mode == BrushMode.TERRAIN_BRUSH:
+			# Scatter timer is important so the brush doesnt lag out too much
 			if scatter_timer <= 0:
 				add_terrain(get_viewport().get_mouse_position(), brush_size)
 				scatter_timer = scatter_cooldown
 		elif brush_mode == BrushMode.TERRAIN_ERASER:
-			pass
+			if scatter_timer <= 0:
+				erase_terrain(get_viewport().get_mouse_position(), brush_size)
+				scatter_timer = scatter_cooldown
 		elif brush_mode == BrushMode.TERRAIN_BRUSH:
 			pass
 		
@@ -150,6 +153,10 @@ func erase_symbols(centre_position: Vector2, brush_radius: float) -> void:
 func add_terrain(centre_position: Vector2, brush_radius: float) -> void:
 	var pos_in_3d := get_3d_position_from_2d_position(centre_position)
 	terrain_drawer.draw_circle(Vector2(pos_in_3d.x, pos_in_3d.z), brush_radius)
+	
+func erase_terrain(centre_position: Vector2, brush_radius: float) -> void:
+	var pos_in_3d := get_3d_position_from_2d_position(centre_position)
+	terrain_drawer.erase_circle(Vector2(pos_in_3d.x, pos_in_3d.z), brush_radius)
 
 
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
