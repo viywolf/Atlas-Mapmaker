@@ -94,7 +94,7 @@ offset_bottom = 1080.0
 theme = ExtResource("5_kdyc3")
 script = ExtResource("6_cyf2o")
 
-[node name="Button" type="Button" parent="CanvasLayer/GUI" unique_id=1699515402]
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/GUI" unique_id=1699515402]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_left = 11.0
@@ -225,6 +225,7 @@ layout_mode = 2
 [node name="TEMPPANEL" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1330609355]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+mouse_filter = 1
 
 [node name="BrushSizeLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL" unique_id=347460833]
 layout_mode = 2
@@ -242,6 +243,7 @@ value = 30.0
 [node name="TEMPPANEL2" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1396770092]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+mouse_filter = 1
 
 [node name="ScatterLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL2" unique_id=977382405]
 layout_mode = 2
@@ -256,6 +258,8 @@ layout_mode = 2
 min_value = 1.0
 value = 50.0
 
+[connection signal="mouse_entered" from="CanvasLayer/GUI/MainMenuButton" to="CanvasLayer/GUI" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/GUI/MainMenuButton" to="CanvasLayer/GUI" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" to="CanvasLayer/GUI" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" to="CanvasLayer/GUI" method="_on_mouse_exited"]
 [connection signal="menu_closed" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI" method="_on_map_edit_panel_menu_closed"]
@@ -264,5 +268,9 @@ value = 50.0
 [connection signal="mouse_exited" from="CanvasLayer/GUI/MapEditPanel" to="CanvasLayer/GUI/MapEditPanel" method="_on_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/GUI/MapEditPanel/CloseButton" to="CanvasLayer/GUI/MapEditPanel" method="_on_close_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/GUI/OpenButton" to="CanvasLayer/GUI" method="_on_open_button_pressed"]
-[connection signal="mouse_entered" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_panel_container_mouse_entered"]
-[connection signal="mouse_exited" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_panel_container_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer/BrushSizeSlider" to="CanvasLayer/BrushControlPanel" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer/BrushSizeSlider" to="CanvasLayer/BrushControlPanel" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer2/ScatterNoSlider" to="CanvasLayer/BrushControlPanel" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/CenterContainer2/ScatterNoSlider" to="CanvasLayer/BrushControlPanel" method="_on_mouse_exited"]
