@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="174.77878"
+   height="132.16309"
+   viewBox="0 0 46.24355 34.968149"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer2"
+     style="display:inline"
+     transform="translate(-4.0645433,-8.073574)">
+    <rect
+       style="fill:#ffffff;stroke:#000000;stroke-width:1.05833;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect13"
+       width="36.123146"
+       height="22.21678"
+       x="8.6444988"
+       y="20.29578" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:1.05833;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="M 4.593695,22.467345 7.1411076,28.313865 25.891735,13.614041 46.145754,28.272104 49.77895,22.75967 28.898516,9.8138029 28.773233,8.7280204 23.761931,8.6027378 23.678409,9.7720419 Z"
+       id="path14" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:1.05833;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="m 21.840931,32.991081 c 0,0 2.605769,-2.881698 4.34313,-2.881498 1.938122,2.23e-4 4.844261,3.215587 4.844261,3.215587 l 0.334086,8.978585 c -3.331565,-0.06176 -6.563661,-0.06827 -9.939086,-0.08352 1e-6,-1.623319 -0.01918,-2.217791 0.417609,-9.229151 z"
+       id="path15" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:1.05833;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="m 39.255213,34.452711 c -0.375849,-0.125283 -3.842002,-0.08352 -3.842002,-0.08352 V 29.94254 c 0,0 0.830865,-1.747007 1.628675,-1.753954 1.004154,-0.0087 2.129805,1.753956 2.129805,1.753956 z"
+       id="path16" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:1.05833;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="m 17.915411,34.369189 c -0.375849,-0.125283 -3.842002,-0.08352 -3.842002,-0.08352 v -4.426651 c 0,0 0.830865,-1.747007 1.628675,-1.753954 1.004154,-0.0087 2.129805,1.753956 2.129805,1.753956 z"
+       id="path17" />
+  </g>
+</svg>

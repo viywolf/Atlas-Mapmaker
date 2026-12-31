@@ -127,6 +127,8 @@ func place_symbols(centre_position: Vector2, brush_radius: float) -> void:
 func create_symbol(symbol_variant_index: int) -> Symbol:
 	var new_symbol := Symbol.new()
 	new_symbol.change_texture(currently_selected_symbol_type[symbol_variant_index])
+	if randf() > 0.5:
+		new_symbol.flip_texture_horizontal()
 	return new_symbol
 
 

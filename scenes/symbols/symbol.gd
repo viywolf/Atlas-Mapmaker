@@ -21,3 +21,7 @@ func change_texture(new_texture: Texture2D) -> void:
 	self.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	self.centered = false
 	self.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+	
+	
+func flip_texture_horizontal() -> void:
+	self.flip_h = !self.flip_h

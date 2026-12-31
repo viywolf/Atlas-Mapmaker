@@ -25,11 +25,24 @@ var symbols: Dictionary[String, Dictionary] = {
 		]
 	},
 	"natural_structures" : {
-		"mountains"  : [
+		"mountains" : [
 			"res://assets/symbols/natural_structures/mountain1.svg",
 			"res://assets/symbols/natural_structures/mountain2.svg",
 			"res://assets/symbols/natural_structures/mountain3.svg",
 			"res://assets/symbols/natural_structures/mountain4.svg",
+		]
+	},
+	"buildings" : {
+		"houses" : [
+			"res://assets/symbols/buildings/house1.svg",
+			"res://assets/symbols/buildings/house2.svg",
+			"res://assets/symbols/buildings/house3.svg",
+			"res://assets/symbols/buildings/house4.svg",
+		],
+		"towers" : [
+			"res://assets/symbols/buildings/tower1.svg",
+			"res://assets/symbols/buildings/tower2.svg",
+			"res://assets/symbols/buildings/tower3.svg",
 		]
 	}
 }
