@@ -8,6 +8,7 @@ extends Node3D
 
 
 enum BrushMode{
+	SELECT,
 	SYMBOL_BRUSH,
 	SYMBOL_ERASER,
 	TERRAIN_BRUSH,
@@ -40,6 +41,8 @@ func _physics_process(_delta: float) -> void:
 		# Mouse is in UI so don't draw on map
 		if Global.mouse_in_ui > 0:
 			pass
+		elif brush_mode == BrushMode.SELECT:
+			select_symbol(get_3d_position_from_2d_position(get_viewport().get_mouse_position()))
 		elif brush_mode == BrushMode.SYMBOL_BRUSH:
 			if scatter_timer <= 0:
 				place_symbols(get_viewport().get_mouse_position(), brush_size)
@@ -188,12 +191,34 @@ func change_scatter_no(new_value: float) -> void:
 func swap_brush(brush_index: int) -> void:
 	match brush_index:
 		0:
-			brush_mode = BrushMode.SYMBOL_BRUSH
+			brush_mode = BrushMode.SELECT
 		1:
-			brush_mode = BrushMode.SYMBOL_ERASER
+			brush_mode = BrushMode.SYMBOL_BRUSH
 		2:
-			brush_mode = BrushMode.TERRAIN_BRUSH
+			brush_mode = BrushMode.SYMBOL_ERASER
 		3:
-			brush_mode = BrushMode.TERRAIN_ERASER
+			brush_mode = BrushMode.TERRAIN_BRUSH
 		4:
+			brush_mode = BrushMode.TERRAIN_ERASER
+		5:
 			brush_mode = BrushMode.TEXT
+
+
+
+func select_symbol(pos_to_select: Vector3) -> void:
+	var temp_area := Area3D.new()
+	var area_coll := CollisionShape3D.new()
+	area_coll.shape = SphereShape3D.new()
+	area_coll.shape.radius = 1
+	temp_area.add_child(area_coll)
+	
+	self.add_child(temp_area)
+	
+	temp_area.global_position = pos_to_select
+	
+	await get_tree().physics_frame
+	
+	if (temp_area.get_overlapping_areas().size() > 1):
+		print(temp_area.get_overlapping_areas())
+		
+	temp_area.queue_free()

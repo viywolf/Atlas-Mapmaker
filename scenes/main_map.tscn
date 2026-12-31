@@ -190,6 +190,11 @@ offset_bottom = 214.0
 [node name="ToolboxVBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUI/Toolbar" unique_id=2111801898]
 layout_mode = 2
 
+[node name="SelectButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=769942526]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+text = "Select"
+
 [node name="SymbolBrushButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=1897284900]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2

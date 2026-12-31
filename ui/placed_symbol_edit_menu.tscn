@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://jcmxxnbg8wx7"]
+
+[ext_resource type="Script" uid="uid://dpc3ooim6g6jt" path="res://ui/placed_symbol_edit_menu.gd" id="1_ciuks"]
+
+[node name="PlacedSymbolEditMenu" type="Control" unique_id=1302272714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ciuks")
+
+[node name="Button" type="Button" parent="." unique_id=510482947]
+layout_mode = 0
+offset_left = 61.0
+offset_top = -93.0
+offset_right = 112.0
+offset_bottom = -62.0
+text = "Move"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1306955886]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=73906398]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1012657614]
+layout_mode = 2
+
+[node name="CycleSymbolLeftButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=191910865]
+layout_mode = 2
+text = "<"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1661258694]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1816521819]
+layout_mode = 2
+text = "Symbol Name"
+horizontal_alignment = 1
+
+[node name="FlipHButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=546702606]
+layout_mode = 2
+text = "Flip Horizontal"
+
+[node name="CycleSymbolRightButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=942531750]
+layout_mode = 2
+text = ">"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_cycle_symbol_left_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_flip_h_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_cycle_symbol_right_button_pressed"]
