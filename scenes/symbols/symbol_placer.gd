@@ -5,7 +5,7 @@ extends Node3D
 @onready var area_3d: Area3D = $MouseMarker/Area3D
 @onready var brush_circle: Sprite3D = $MouseMarker/BrushCircle
 @onready var terrain_drawer: Node3D = $TerrainDrawer
-
+@onready var gui: Control = $"../CanvasLayer/GUI"
 
 enum BrushMode{
 	SELECT,
@@ -27,6 +27,8 @@ var scatter_timer: float = 0
 ## Remember to duplicate the array so the original is not modified
 var currently_selected_symbol_type: Array
 
+var current_symbol_edit_menu: Control = null
+
 func _ready() -> void:
 	currently_selected_symbol_type = Symbols.symbols["trees"]["oak_trees"].duplicate()
 	load_paths_in_array()
@@ -42,7 +44,7 @@ func _physics_process(_delta: float) -> void:
 		if Global.mouse_in_ui > 0:
 			pass
 		elif brush_mode == BrushMode.SELECT:
-			select_symbol(get_3d_position_from_2d_position(get_viewport().get_mouse_position()))
+			select_symbol(get_viewport().get_mouse_position())
 		elif brush_mode == BrushMode.SYMBOL_BRUSH:
 			if scatter_timer <= 0:
 				place_symbols(get_viewport().get_mouse_position(), brush_size)
@@ -205,7 +207,7 @@ func swap_brush(brush_index: int) -> void:
 
 
 
-func select_symbol(pos_to_select: Vector3) -> void:
+func select_symbol(pos_to_select_2d: Vector2) -> void:
 	var temp_area := Area3D.new()
 	var area_coll := CollisionShape3D.new()
 	area_coll.shape = SphereShape3D.new()
@@ -214,11 +216,28 @@ func select_symbol(pos_to_select: Vector3) -> void:
 	
 	self.add_child(temp_area)
 	
-	temp_area.global_position = pos_to_select
+	temp_area.global_position = get_3d_position_from_2d_position(pos_to_select_2d)
 	
 	await get_tree().physics_frame
 	
-	if (temp_area.get_overlapping_areas().size() > 1):
-		print(temp_area.get_overlapping_areas())
+	if current_symbol_edit_menu != null:
+		current_symbol_edit_menu.queue_free()
+		current_symbol_edit_menu = null
+	
+	for area in temp_area.get_overlapping_areas():
+		if area is SymbolArea:
+			var new_symbol_edit_menu: Control = load("res://ui/placed_symbol_edit_menu.tscn").instantiate()
+			new_symbol_edit_menu.global_position = pos_to_select_2d
+			new_symbol_edit_menu.symbol_first_position_2d = pos_to_select_2d
+			gui.add_child(new_symbol_edit_menu)
+			
+			current_symbol_edit_menu = new_symbol_edit_menu
+			
+			var current_symbol = area.get_parent()
+			
+			new_symbol_edit_menu.cycle_symbol_pressed.connect(current_symbol.cycle_texture)
+			new_symbol_edit_menu.flip_symbol_h_pressed.connect(current_symbol.flip_texture_horizontal)
+			
+			break
 		
 	temp_area.queue_free()

@@ -50,6 +50,18 @@ text = "Flip Horizontal"
 layout_mode = 2
 text = ">"
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="PanelContainer" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="PanelContainer" to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_cycle_symbol_left_button_pressed"]
+[connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_flip_h_button_pressed"]
+[connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_cycle_symbol_right_button_pressed"]
