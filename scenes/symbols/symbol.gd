@@ -1,6 +1,10 @@
 class_name Symbol extends Sprite3D
 
 var symbol_area_scene: PackedScene = preload("res://scenes/symbols/symbol_area.tscn")
+var symbol_type: String
+var symbol_category: String
+var variant_index: int = 0
+var no_of_variants: int
 
 func _ready() -> void:
 	# Adds a collision shape which prevents adding symbols when the mouse 
@@ -10,15 +14,18 @@ func _ready() -> void:
 	var new_symbol_area := symbol_area_scene.instantiate()
 	new_symbol_area.symbol_no = str(self)
 	self.add_child(new_symbol_area)
-
-## Changes the texture of the symbol as
-## well as recentering the texture
-func change_texture(new_texture: Texture2D) -> void:
-	self.texture = new_texture
-	self.offset.x = -new_texture.get_size().x / 2
+	
 	self.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	self.centered = false
 	self.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+	
+	no_of_variants = Symbols.symbols[symbol_category.to_snake_case()][symbol_type.to_snake_case()].size()
+
+## Changes the texture of the symbol based
+## on the symbol type, category, and variant index varoabels
+func change_texture() -> void:
+	self.texture = load(Symbols.symbols[symbol_category.to_snake_case()][symbol_type.to_snake_case()][variant_index])
+	self.offset.x = -self.texture.get_size().x / 2
 	
 	
 func flip_texture_horizontal() -> void:
@@ -26,5 +33,10 @@ func flip_texture_horizontal() -> void:
 
 
 func cycle_texture(direction: int) -> void:
-	pass
+	variant_index += direction
+	if variant_index < 0:
+		variant_index = no_of_variants
+	if variant_index >= no_of_variants:
+		variant_index = 0
+	change_texture()
 	

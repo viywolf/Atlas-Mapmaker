@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jcmxxnbg8wx7"]
 
 [ext_resource type="Script" uid="uid://dpc3ooim6g6jt" path="res://ui/placed_symbol_edit_menu.gd" id="1_ciuks"]
+[ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="1_vhbtg"]
 
 [node name="PlacedSymbolEditMenu" type="Control" unique_id=1302272714]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_vhbtg")
 script = ExtResource("1_ciuks")
 
 [node name="Button" type="Button" parent="." unique_id=510482947]
@@ -39,6 +41,7 @@ layout_mode = 2
 
 [node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1816521819]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Symbol Name"
 horizontal_alignment = 1
 

@@ -26,6 +26,8 @@ var scatter_timer: float = 0
 ## Currently selected symbol type, array which contains all the variants of that type
 ## Remember to duplicate the array so the original is not modified
 var currently_selected_symbol_type: Array
+var currently_selected_symbol_category_name: String = "Trees"
+var currently_selected_symbol_type_name: String = "Oak Trees"
 
 var current_symbol_edit_menu: Control = null
 
@@ -131,7 +133,10 @@ func place_symbols(centre_position: Vector2, brush_radius: float) -> void:
 
 func create_symbol(symbol_variant_index: int) -> Symbol:
 	var new_symbol := Symbol.new()
-	new_symbol.change_texture(currently_selected_symbol_type[symbol_variant_index])
+	new_symbol.symbol_category = currently_selected_symbol_category_name
+	new_symbol.symbol_type = currently_selected_symbol_type_name
+	new_symbol.variant_index = symbol_variant_index
+	new_symbol.change_texture()
 	if randf() > 0.5:
 		new_symbol.flip_texture_horizontal()
 	return new_symbol
@@ -164,12 +169,15 @@ func add_terrain(centre_position: Vector2, brush_radius: float) -> void:
 	var pos_in_3d := get_3d_position_from_2d_position(centre_position)
 	terrain_drawer.draw_circle(Vector2(pos_in_3d.x, pos_in_3d.z), brush_radius)
 	
+	
 func erase_terrain(centre_position: Vector2, brush_radius: float) -> void:
 	var pos_in_3d := get_3d_position_from_2d_position(centre_position)
 	terrain_drawer.erase_circle(Vector2(pos_in_3d.x, pos_in_3d.z), brush_radius)
 
 
 func change_active_symbol_set(symbol_category: String, symbol_name: String) -> void:
+	currently_selected_symbol_category_name = symbol_category
+	currently_selected_symbol_type_name = symbol_name
 	currently_selected_symbol_type = Symbols.symbols[symbol_category.to_snake_case()][symbol_name.to_snake_case()].duplicate()
 	load_paths_in_array()
 	# A symbol button has been pressed, change brush type to symbol brush
@@ -226,14 +234,16 @@ func select_symbol(pos_to_select_2d: Vector2) -> void:
 	
 	for area in temp_area.get_overlapping_areas():
 		if area is SymbolArea:
+			var current_symbol = area.get_parent()
+			
 			var new_symbol_edit_menu: Control = load("res://ui/placed_symbol_edit_menu.tscn").instantiate()
 			new_symbol_edit_menu.global_position = pos_to_select_2d
 			new_symbol_edit_menu.symbol_first_position_2d = pos_to_select_2d
+			new_symbol_edit_menu.symbol_name = current_symbol.symbol_category
 			gui.add_child(new_symbol_edit_menu)
 			
 			current_symbol_edit_menu = new_symbol_edit_menu
 			
-			var current_symbol = area.get_parent()
 			
 			new_symbol_edit_menu.cycle_symbol_pressed.connect(current_symbol.cycle_texture)
 			new_symbol_edit_menu.flip_symbol_h_pressed.connect(current_symbol.flip_texture_horizontal)

@@ -26,7 +26,6 @@ func _on_flip_h_button_pressed() -> void:
 
 func _on_mouse_entered() -> void:
 	Global.mouse_in_ui += 1
-	print('afj')
 
 
 func _on_mouse_exited() -> void:
