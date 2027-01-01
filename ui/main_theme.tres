@@ -1939,6 +1939,7 @@ Label/font_sizes/font_size = 36
 Label/fonts/font = SubResource("FontFile_3xb56")
 Label/styles/focus = SubResource("StyleBoxFlat_lsmgg")
 Label/styles/normal = SubResource("StyleBoxEmpty_joxlk")
+LineEdit/font_sizes/font_size = 22
 MarginContainer/constants/margin_bottom = 20
 MarginContainer/constants/margin_left = 20
 MarginContainer/constants/margin_right = 20

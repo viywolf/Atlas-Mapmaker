@@ -5,6 +5,7 @@ var symbol_type: String
 var symbol_category: String
 var variant_index: int = 0
 var no_of_variants: int
+var symbol_scale: float
 
 func _ready() -> void:
 	# Adds a collision shape which prevents adding symbols when the mouse 
@@ -44,3 +45,4 @@ func cycle_texture(direction: int) -> void:
 ## Increases/decreases size, 1.0 for normal, 2.0 for double, 0.5 for half
 func change_scale(new_scale: float) -> void:
 	self.scale = Vector3.ONE * new_scale
+	symbol_scale = new_scale

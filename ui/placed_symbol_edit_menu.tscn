@@ -47,9 +47,20 @@ theme_override_font_sizes/font_size = 20
 text = "Symbol Name"
 horizontal_alignment = 1
 
-[node name="FlipHButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=546702606]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1032666433]
 layout_mode = 2
-text = "Flip Horizontal"
+
+[node name="FlipHButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=546702606]
+layout_mode = 2
+text = "Flip H"
+
+[node name="ScaleInput" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=506250563]
+layout_mode = 2
+min_value = 0.1
+max_value = 5.0
+step = 0.01
+value = 0.1
+alignment = 1
 
 [node name="CycleSymbolRightButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=942531750]
 layout_mode = 2
@@ -66,9 +77,12 @@ text = ">"
 [connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_cycle_symbol_left_button_pressed"]
-[connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_mouse_exited"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FlipHButton" to="." method="_on_flip_h_button_pressed"]
+[connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/FlipHButton" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/FlipHButton" to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/FlipHButton" to="." method="_on_flip_h_button_pressed"]
+[connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ScaleInput" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ScaleInput" to="." method="_on_mouse_exited"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ScaleInput" to="." method="_on_scale_input_value_changed"]
 [connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolRightButton" to="." method="_on_cycle_symbol_right_button_pressed"]

@@ -249,14 +249,15 @@ func select_symbol(pos_to_select_2d: Vector2) -> void:
 			new_symbol_edit_menu.global_position = pos_to_select_2d
 			new_symbol_edit_menu.symbol_first_position_2d = pos_to_select_2d
 			new_symbol_edit_menu.symbol_name = current_symbol.symbol_type
+			new_symbol_edit_menu.default_scale = current_symbol.symbol_scale
 			gui.add_child(new_symbol_edit_menu)
 			
 			current_symbol_edit_menu = new_symbol_edit_menu
 			
-			
 			new_symbol_edit_menu.cycle_symbol_pressed.connect(current_symbol.cycle_texture)
 			new_symbol_edit_menu.flip_symbol_h_pressed.connect(current_symbol.flip_texture_horizontal)
 			new_symbol_edit_menu.move_button_held.connect(move_symbol.bind(current_symbol))
+			new_symbol_edit_menu.scale_changed.connect(current_symbol.change_scale)
 			
 			break
 		
