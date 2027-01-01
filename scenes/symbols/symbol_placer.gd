@@ -257,3 +257,4 @@ func select_symbol(pos_to_select_2d: Vector2) -> void:
 ## Moves a symbol to the mouse position
 func move_symbol(symbol_to_move: Symbol) -> void:
 	symbol_to_move.global_position = get_3d_position_from_2d_position(get_viewport().get_mouse_position())
+	current_symbol_edit_menu.global_position = get_viewport().get_mouse_position()
