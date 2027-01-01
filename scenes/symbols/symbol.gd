@@ -40,3 +40,7 @@ func cycle_texture(direction: int) -> void:
 		variant_index = 0
 	change_texture()
 	
+
+## Increases/decreases size, 1.0 for normal, 2.0 for double, 0.5 for half
+func change_scale(new_scale: float) -> void:
+	self.scale = Vector3.ONE * new_scale

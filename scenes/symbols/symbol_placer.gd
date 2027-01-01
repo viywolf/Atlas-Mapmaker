@@ -23,6 +23,9 @@ var brush_size: float = 30
 var scatter_cooldown: float = 0.2
 var scatter_timer: float = 0
 
+var scale_min: float = 1
+var scale_max: float = 1
+
 ## Currently selected symbol type, array which contains all the variants of that type
 ## Remember to duplicate the array so the original is not modified
 var currently_selected_symbol_type: Array
@@ -137,6 +140,7 @@ func create_symbol(symbol_variant_index: int) -> Symbol:
 	new_symbol.symbol_type = currently_selected_symbol_type_name
 	new_symbol.variant_index = symbol_variant_index
 	new_symbol.change_texture()
+	new_symbol.change_scale(randf_range(scale_min, scale_max))
 	if randf() > 0.5:
 		new_symbol.flip_texture_horizontal()
 	return new_symbol
@@ -196,6 +200,11 @@ func change_brush_size(new_value: float) -> void:
 
 func change_scatter_no(new_value: float) -> void:
 	scatter_cooldown = 100 / new_value
+
+
+func change_scale_limits(new_min_scale: float, new_max_scale: float) -> void:
+	scale_min = new_min_scale
+	scale_max = new_max_scale
 
 
 func swap_brush(brush_index: int) -> void:
