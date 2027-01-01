@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("1_vhbtg")
 script = ExtResource("1_ciuks")
 
-[node name="Button" type="Button" parent="." unique_id=510482947]
+[node name="MoveButton" type="Button" parent="." unique_id=510482947]
 layout_mode = 0
 offset_left = 61.0
 offset_top = -93.0
@@ -55,8 +55,10 @@ text = ">"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
+[connection signal="button_down" from="MoveButton" to="." method="_on_move_button_button_down"]
+[connection signal="button_up" from="MoveButton" to="." method="_on_move_button_button_up"]
+[connection signal="mouse_entered" from="MoveButton" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MoveButton" to="." method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="PanelContainer" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="PanelContainer" to="." method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="PanelContainer/MarginContainer/HBoxContainer/CycleSymbolLeftButton" to="." method="_on_mouse_entered"]

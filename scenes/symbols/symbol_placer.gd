@@ -239,7 +239,7 @@ func select_symbol(pos_to_select_2d: Vector2) -> void:
 			var new_symbol_edit_menu: Control = load("res://ui/placed_symbol_edit_menu.tscn").instantiate()
 			new_symbol_edit_menu.global_position = pos_to_select_2d
 			new_symbol_edit_menu.symbol_first_position_2d = pos_to_select_2d
-			new_symbol_edit_menu.symbol_name = current_symbol.symbol_category
+			new_symbol_edit_menu.symbol_name = current_symbol.symbol_type
 			gui.add_child(new_symbol_edit_menu)
 			
 			current_symbol_edit_menu = new_symbol_edit_menu
@@ -247,7 +247,13 @@ func select_symbol(pos_to_select_2d: Vector2) -> void:
 			
 			new_symbol_edit_menu.cycle_symbol_pressed.connect(current_symbol.cycle_texture)
 			new_symbol_edit_menu.flip_symbol_h_pressed.connect(current_symbol.flip_texture_horizontal)
+			new_symbol_edit_menu.move_button_held.connect(move_symbol.bind(current_symbol))
 			
 			break
 		
 	temp_area.queue_free()
+	
+	
+## Moves a symbol to the mouse position
+func move_symbol(symbol_to_move: Symbol) -> void:
+	symbol_to_move.global_position = get_3d_position_from_2d_position(get_viewport().get_mouse_position())

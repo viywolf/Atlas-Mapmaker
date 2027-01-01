@@ -35,7 +35,7 @@ func flip_texture_horizontal() -> void:
 func cycle_texture(direction: int) -> void:
 	variant_index += direction
 	if variant_index < 0:
-		variant_index = no_of_variants
+		variant_index = no_of_variants - 1
 	if variant_index >= no_of_variants:
 		variant_index = 0
 	change_texture()
