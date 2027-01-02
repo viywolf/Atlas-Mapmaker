@@ -73,6 +73,9 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="Theme" id="Theme_mh8vw"]
+default_font_size = 32
+
 [node name="MainMap" type="Node3D" unique_id=1978446511]
 script = ExtResource("1_uxg3y")
 
@@ -306,9 +309,9 @@ script = ExtResource("7_cyf2o")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/BrushControlPanel" unique_id=1354899064]
 layout_mode = 0
-offset_left = 104.0
+offset_left = 20.0
 offset_top = 910.0
-offset_right = 1216.0
+offset_right = 1267.0
 offset_bottom = 1010.0
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer" unique_id=1393913874]
@@ -327,14 +330,12 @@ layout_mode = 2
 texture = ExtResource("16_4vfpq")
 expand_mode = 3
 
-[node name="TEMPPANEL" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1330609355]
+[node name="BrushSizeLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=347460833]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-mouse_filter = 1
-
-[node name="BrushSizeLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL" unique_id=347460833]
-layout_mode = 2
-text = "Brush Size: 5"
+theme_override_font_sizes/font_size = 32
+text = "5"
+horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=672609725]
 layout_mode = 2
@@ -351,14 +352,12 @@ layout_mode = 2
 texture = ExtResource("17_mh8vw")
 expand_mode = 3
 
-[node name="TEMPPANEL2" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1396770092]
+[node name="ScatterLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=977382405]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-mouse_filter = 1
-
-[node name="ScatterLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL2" unique_id=977382405]
-layout_mode = 2
-text = "Scatter No.: 5"
+theme_override_font_sizes/font_size = 32
+text = "5"
+horizontal_alignment = 1
 
 [node name="CenterContainer2" type="CenterContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=235534824]
 layout_mode = 2
@@ -369,32 +368,34 @@ layout_mode = 2
 min_value = 1.0
 value = 50.0
 
-[node name="MinSizeContainer" type="HBoxContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=569487774]
-layout_mode = 2
-
-[node name="ScaleIcon" type="TextureRect" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=1971265869]
+[node name="ScaleIcon" type="TextureRect" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1971265869]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 texture = ExtResource("18_mh8vw")
 expand_mode = 3
 
-[node name="MinScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=1535657577]
+[node name="MinScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1535657577]
 layout_mode = 2
+theme = SubResource("Theme_mh8vw")
 min_value = 0.1
 max_value = 5.0
 step = 0.01
 value = 1.0
+alignment = 1
 
-[node name="ScaleLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=501679989]
+[node name="ScaleLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=501679989]
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 text = " to "
 
-[node name="MaxScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=393396356]
+[node name="MaxScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=393396356]
 layout_mode = 2
+theme = SubResource("Theme_mh8vw")
 min_value = 0.1
 max_value = 5.0
 step = 0.01
 value = 1.0
+alignment = 1
 
 [connection signal="pressed" from="CanvasLayer/GUI/MainMenu/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseMainMenuButton" to="CanvasLayer/GUI/MainMenu" method="_on_close_main_menu_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/GUI/MainMenuButton" to="CanvasLayer/GUI" method="_on_mouse_entered"]
@@ -410,5 +411,5 @@ value = 1.0
 [connection signal="pressed" from="CanvasLayer/GUI/OpenButton" to="CanvasLayer/GUI" method="_on_open_button_pressed"]
 [connection signal="mouse_entered" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_mouse_exited"]
-[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MinScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_min_scale_spin_box_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MaxScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_max_scale_spin_box_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_min_scale_spin_box_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MaxScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_max_scale_spin_box_value_changed"]
