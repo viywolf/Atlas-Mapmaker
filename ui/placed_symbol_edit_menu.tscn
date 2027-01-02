@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dpc3ooim6g6jt" path="res://ui/placed_symbol_edit_menu.gd" id="1_ciuks"]
 [ext_resource type="Theme" uid="uid://3yvteiy16e4j" path="res://ui/main_theme.tres" id="1_vhbtg"]
+[ext_resource type="Texture2D" uid="uid://d2f4xn7qrkmg8" path="res://assets/ui/icons/flip_h_icon.svg" id="3_7o0ud"]
+[ext_resource type="Texture2D" uid="uid://8r5m7q287g6r" path="res://assets/ui/icons/move_icon.svg" id="3_86oit"]
 
 [node name="PlacedSymbolEditMenu" type="Control" unique_id=1302272714]
 layout_mode = 3
@@ -15,11 +17,13 @@ script = ExtResource("1_ciuks")
 
 [node name="MoveButton" type="Button" parent="." unique_id=510482947]
 layout_mode = 0
-offset_left = -38.0
-offset_top = -23.0
-offset_right = 33.0
-offset_bottom = 19.0
-text = "Move"
+offset_left = -37.0
+offset_top = -35.0
+offset_right = 34.0
+offset_bottom = 33.0
+icon = ExtResource("3_86oit")
+icon_alignment = 1
+expand_icon = true
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1306955886]
 layout_mode = 0
@@ -51,8 +55,11 @@ horizontal_alignment = 1
 layout_mode = 2
 
 [node name="FlipHButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=546702606]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-text = "Flip H"
+icon = ExtResource("3_7o0ud")
+icon_alignment = 1
+expand_icon = true
 
 [node name="ScaleInput" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=506250563]
 layout_mode = 2

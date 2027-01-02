@@ -6,19 +6,15 @@ signal update_scale(min_scale: float, max_scale, float)
 @onready var scatter_no_slider: HSlider = $PanelContainer/MarginContainer/HBoxContainer/CenterContainer2/ScatterNoSlider
 @onready var brush_size_label: Label = $PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL/BrushSizeLabel
 @onready var scatter_label: Label = $PanelContainer/MarginContainer/HBoxContainer/TEMPPANEL2/ScatterLabel
-@onready var min_scale_label: Label = $PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MinScaleLabel
 @onready var min_scale_spin_box: SpinBox = $PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MinScaleSpinBox
-@onready var max_scale_label: Label = $PanelContainer/MarginContainer/HBoxContainer/MaxSizeContainer/MaxScaleLabel
-@onready var max_scale_spin_box: SpinBox = $PanelContainer/MarginContainer/HBoxContainer/MaxSizeContainer/MaxScaleSpinBox
+@onready var max_scale_spin_box: SpinBox = $PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MaxScaleSpinBox
 
 @onready var all_ui = [
 	brush_size_slider,
 	scatter_no_slider,
 	brush_size_label,
 	scatter_label,
-	min_scale_label,
 	min_scale_spin_box,
-	max_scale_label,
 	max_scale_spin_box,
 ]
 

@@ -9,6 +9,15 @@
 [ext_resource type="Script" uid="uid://dxhr2v71nrncd" path="res://ui/gui.gd" id="6_cyf2o"]
 [ext_resource type="Script" uid="uid://crdndajj550ip" path="res://ui/main_menu.gd" id="7_2xk3c"]
 [ext_resource type="Script" uid="uid://dg54l7nwx42ij" path="res://ui/brush_control_panel.gd" id="7_cyf2o"]
+[ext_resource type="Texture2D" uid="uid://c5yfo3pov7r8d" path="res://assets/ui/icons/select_icon.svg" id="8_rk4p5"]
+[ext_resource type="Texture2D" uid="uid://ckeo0ysgp1o3x" path="res://assets/ui/icons/symbol_brush_icon.svg" id="9_7tq10"]
+[ext_resource type="Texture2D" uid="uid://8xbrk3ykp0g" path="res://assets/ui/icons/symbol_eraser_icon.svg" id="10_4vfpq"]
+[ext_resource type="Texture2D" uid="uid://bs4nio4nrjejv" path="res://assets/ui/icons/terrain_brush_icon.svg" id="11_mh8vw"]
+[ext_resource type="Texture2D" uid="uid://dnlxct3ck7y8r" path="res://assets/ui/icons/terrain_eraser_icon.svg" id="12_ol44e"]
+[ext_resource type="Texture2D" uid="uid://bxsgk8rssqlw5" path="res://assets/ui/icons/text_icon.svg" id="13_5ubli"]
+[ext_resource type="Texture2D" uid="uid://c5wqbf6y70lc6" path="res://assets/ui/icons/brush_size_icon.svg" id="16_4vfpq"]
+[ext_resource type="Texture2D" uid="uid://dmn75kjsh2u3w" path="res://assets/ui/icons/brush_scatter_icon.svg" id="17_mh8vw"]
+[ext_resource type="Texture2D" uid="uid://3yotkuhd5031" path="res://assets/ui/icons/scale_icon.svg" id="18_mh8vw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1xo34"]
 size = Vector3(1, 0.001, 1)
@@ -193,36 +202,44 @@ layout_mode = 2
 [node name="SelectButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=769942526]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Select"
+icon = ExtResource("8_rk4p5")
+icon_alignment = 1
+expand_icon = true
 
 [node name="SymbolBrushButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=1897284900]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Symbol 
-Brush"
+icon = ExtResource("9_7tq10")
+icon_alignment = 1
+expand_icon = true
 
 [node name="SymbolEraserButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=2040532109]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Symbol
-Eraser"
+icon = ExtResource("10_4vfpq")
+icon_alignment = 1
+expand_icon = true
 
 [node name="TerrainBrushButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=2119023820]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Terrain
-Brush"
+icon = ExtResource("11_mh8vw")
+icon_alignment = 1
+expand_icon = true
 
 [node name="TerrainEraserButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=2008187223]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Terrain
-Eraser"
+icon = ExtResource("12_ol44e")
+icon_alignment = 1
+expand_icon = true
 
 [node name="TextButton" type="Button" parent="CanvasLayer/GUI/Toolbar/ToolboxVBoxContainer" unique_id=1530971522]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Text"
+icon = ExtResource("13_5ubli")
+icon_alignment = 1
+expand_icon = true
 
 [node name="MapEditPanel" type="Panel" parent="CanvasLayer/GUI" unique_id=1708989642]
 layout_mode = 0
@@ -289,20 +306,26 @@ script = ExtResource("7_cyf2o")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/BrushControlPanel" unique_id=1354899064]
 layout_mode = 0
-offset_left = 240.0
-offset_top = 963.0
-offset_right = 944.0
-offset_bottom = 1025.0
+offset_left = 104.0
+offset_top = 910.0
+offset_right = 1216.0
+offset_bottom = 1010.0
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer" unique_id=1393913874]
 layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer" unique_id=788193996]
 layout_mode = 2
+
+[node name="BrushSizeIcon" type="TextureRect" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=2004190182]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("16_4vfpq")
+expand_mode = 3
 
 [node name="TEMPPANEL" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1330609355]
 custom_minimum_size = Vector2(100, 0)
@@ -321,6 +344,12 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 value = 30.0
+
+[node name="BrushScatterIcon" type="TextureRect" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=942452320]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("17_mh8vw")
+expand_mode = 3
 
 [node name="TEMPPANEL2" type="PanelContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1396770092]
 custom_minimum_size = Vector2(100, 0)
@@ -343,9 +372,11 @@ value = 50.0
 [node name="MinSizeContainer" type="HBoxContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=569487774]
 layout_mode = 2
 
-[node name="MinScaleLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=501679989]
+[node name="ScaleIcon" type="TextureRect" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=1971265869]
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-text = "Min Scale"
+texture = ExtResource("18_mh8vw")
+expand_mode = 3
 
 [node name="MinScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=1535657577]
 layout_mode = 2
@@ -354,14 +385,11 @@ max_value = 5.0
 step = 0.01
 value = 1.0
 
-[node name="MaxSizeContainer" type="HBoxContainer" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer" unique_id=1188771403]
+[node name="ScaleLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=501679989]
 layout_mode = 2
+text = " to "
 
-[node name="MaxScaleLabel" type="Label" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MaxSizeContainer" unique_id=1042573591]
-layout_mode = 2
-text = "Max Scale"
-
-[node name="MaxScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MaxSizeContainer" unique_id=393396356]
+[node name="MaxScaleSpinBox" type="SpinBox" parent="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer" unique_id=393396356]
 layout_mode = 2
 min_value = 0.1
 max_value = 5.0
@@ -383,4 +411,4 @@ value = 1.0
 [connection signal="mouse_entered" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="CanvasLayer/BrushControlPanel/PanelContainer" to="CanvasLayer/BrushControlPanel" method="_on_mouse_exited"]
 [connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MinScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_min_scale_spin_box_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MaxSizeContainer/MaxScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_max_scale_spin_box_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/BrushControlPanel/PanelContainer/MarginContainer/HBoxContainer/MinSizeContainer/MaxScaleSpinBox" to="CanvasLayer/BrushControlPanel" method="_on_max_scale_spin_box_value_changed"]

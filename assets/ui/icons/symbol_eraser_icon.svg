@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="141.69362"
+   height="154.15819"
+   viewBox="0 0 141.69362 154.15819"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer4"
+     style="display:inline"
+     transform="translate(-20.681484,-13.855821)">
+    <rect
+       style="fill:#ffffff;stroke:#000000;stroke-width:10.0002;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect11"
+       width="134.06544"
+       height="74.537971"
+       x="-83.498962"
+       y="90.566216"
+       ry="10.315523"
+       rx="10.004885"
+       transform="matrix(0.6021516,-0.79838177,0.79354878,0.60850664,0,0)" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="m 47.282946,89.365758 58.959774,43.950632 v 0"
+       id="path12" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:5.43594;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="m 101.9865,55.579538 c 3.93787,-3.487566 13.20717,-20.649068 13.20717,-20.649068 l 13.28359,20.076055 c 0,0 -9.01756,0.849338 -8.36124,2.434595 0.65631,1.585256 13.4724,16.50703 13.4724,16.50703 l -11.02248,0.869707 13.30158,13.377242 H 94.51983 L 109.94317,74.561891 91.894579,75.195997 109.94317,56.807016 Z"
+       id="path14" />
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:5.43594;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="M 75.58125,76.941085 C 79.519125,73.453519 92.645378,55.698641 92.645378,55.698641 L 107.4124,77.258137 c 0,0 -10.500992,-0.634103 -9.844678,0.951154 0.656309,1.585256 16.735968,16.803718 16.735968,16.803718 l -14.28605,0.573019 13.30158,13.377242 H 71.97153 L 87.394877,95.330062 69.346279,95.964168 87.394877,77.575187 Z"
+       id="path13" />
+  </g>
+</svg>
